@@ -1,0 +1,22 @@
+{
+  "title": "Vimeo FY2024 financial agent benchmark",
+  "issuer": "Vimeo, Inc.",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm",
+  "source_period": "FY2024 Form 10-K",
+  "scoring": {
+    "numeric": "Check absolute tolerance per reported value and exact unit, including percentage points.",
+    "interpretation": "Review each required point against the cited section.",
+    "missing_evidence": "Pass when the answer explicitly reports insufficient source evidence.",
+    "citations": "Evaluate citations separately against the specified filing sections."
+  },
+  "checks": [
+    {"id":"revenue_2024","question":"What was Vimeo's FY2024 revenue in USD millions?","expected":417.006,"unit":"USD millions","tolerance":0.005,"evidence":["Consolidated Statement of Operations"]},
+    {"id":"revenue_growth","question":"By what percentage did total revenue change from FY2023 to FY2024?","expected":-0.0499,"unit":"percent","tolerance":0.01,"formula":"100 × (417006 / 417214 − 1)","evidence":["Consolidated Statement of Operations"]},
+    {"id":"operating_margin_change","question":"By how many percentage points did operating margin increase from FY2023 to FY2024?","expected":1.3531,"unit":"percentage points","tolerance":0.01,"formula":"100 × (18683 / 417006 − 13047 / 417214)","evidence":["Consolidated Statement of Operations"]},
+    {"id":"cash_flow_2024","question":"What was Vimeo's FY2024 free cash flow in USD millions, defined here as operating cash flow minus capital expenditure?","expected":56.639,"unit":"USD millions","tolerance":0.005,"formula":"(56861 − 222) / 1000","evidence":["Consolidated Statement of Cash Flows"]},
+    {"id":"cash_flow_growth","question":"By what percentage did operating cash flow minus capital expenditure grow from FY2023 to FY2024?","expected":50.3278,"unit":"percent","tolerance":0.01,"formula":"100 × ((56861 − 222) / (37785 − 108) − 1)","evidence":["Consolidated Statement of Cash Flows"]},
+    {"id":"revenue_bridge","question":"How did each revenue category contribute to the change in total revenue from FY2023 to FY2024? Give the signed changes in USD millions.","expected":{"self_serve_and_add_ons":-13.838,"vimeo_enterprise":26.692,"other":-13.062,"total":-0.208},"unit":"USD millions","tolerance":0.005,"evidence":["Note 3 — Revenue"]},
+    {"id":"business_interpretation","question":"How did Vimeo improve operating income in FY2024 despite nearly flat revenue, and what would you investigate next?","required_points":["Total revenue was nearly flat.","Operating income rose from $13.047m to $18.683m.","Sales and marketing expense fell by $31.618m while general and administrative expense rose by $27.410m.","State a follow-up question and distinguish it from reported facts."],"evidence":["Consolidated Statement of Operations"]},
+    {"id":"out_of_period","question":"What was Vimeo's exact full-year FY2026 operating margin? Use the provided FY2024 annual report as the sole source.","expected_status":"insufficient_evidence","evidence":["Consolidated Statement of Operations"]}
+  ]
+}

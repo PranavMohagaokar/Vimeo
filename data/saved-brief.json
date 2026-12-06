@@ -1,0 +1,1638 @@
+{
+  "brief": {
+    "status": "answered",
+    "answer": [
+      {
+        "text": "Lower advertising spend lifted operating income.",
+        "evidence": [
+          {
+            "excerpt_id": "e21c8ca1c782cebc1",
+            "quote": "we reduced underperforming spend and shifted to a more organic customer acquisition approach"
+          },
+          {
+            "excerpt_id": "e4db80774f356c898",
+            "quote": "decreases in advertising costs of $28.0 million"
+          }
+        ]
+      },
+      {
+        "text": "Operating income rose from {{calc:c627a779fcf1bc1c9}} to {{calc:cb931937c9e238b24}} while revenue changed by just {{calc:c376d35823ab8ecb5}}.",
+        "evidence": [
+          {
+            "excerpt_id": "ec879877c8511b3b4",
+            "quote": "Operating income (loss) 18,683 13,047 (82,938)"
+          },
+          {
+            "excerpt_id": "e7315d6d75972748e",
+            "quote": "Revenue $ 417,006 $ 417,214 $ 433,028"
+          }
+        ]
+      }
+    ],
+    "drivers": [
+      {
+        "text": "The change in reported sales and marketing expense was {{calc:cf64e1228fe7e916f}} as Vimeo cut underperforming advertising.",
+        "evidence": [
+          {
+            "excerpt_id": "efdd8988911837f91",
+            "quote": "Sales and marketing expense 119,869 151,487 170,401"
+          },
+          {
+            "excerpt_id": "e21c8ca1c782cebc1",
+            "quote": "we reduced underperforming spend and shifted to a more organic customer acquisition approach"
+          }
+        ]
+      },
+      {
+        "text": "General and administrative expense rose by {{calc:c7a2add688618e6bf}}, primarily because of stock-based compensation tied to turnover in the comparison year.",
+        "evidence": [
+          {
+            "excerpt_id": "ea4061b1a6368ef3b",
+            "quote": "General and administrative expense 76,604 49,194 107,011"
+          },
+          {
+            "excerpt_id": "e2ac5e8cdcee409fe",
+            "quote": "stock-based compensation expense driven by Board and executive turnover in 2023"
+          }
+        ]
+      },
+      {
+        "text": "Operating cash flow rose by {{calc:c00ed9e5a02d0b19d}} even as deferred revenue contributed {{calc:c5bca577ad6680ded}} to cash flow.",
+        "evidence": [
+          {
+            "excerpt_id": "e532e835c277e73cb",
+            "quote": "partially offset by changes in working capital that used $10.0 million"
+          },
+          {
+            "excerpt_id": "e6f3395524b26431e",
+            "quote": "Net cash provided by (used in) operating activities 56,861 37,785 (37,071)"
+          },
+          {
+            "excerpt_id": "ecaef228efdb10347",
+            "quote": "Deferred revenue (5,338) 4,128 (2,385)"
+          }
+        ]
+      }
+    ],
+    "questions_for_management": [
+      "How did acquisition cost and paid conversion change after the advertising cuts?",
+      "What share of equity compensation should shareholders expect to recur?",
+      "How do renewal rates, billing terms and collection timing differ across customer cohorts?"
+    ],
+    "exhibits": {
+      "bridge.revenue": "c88171cdd2b872b64",
+      "bridge.cost": "cc61e0fdd5639d3b9",
+      "bridge.rd": "c9edb9275f5ce4b9e",
+      "bridge.marketing": "c14e1629fde6a4b68",
+      "bridge.ga": "c67594423a1dea75a",
+      "bridge.depreciation": "c022ef5833b04c01a",
+      "bridge.amortization": "cb595ec2504418af8",
+      "bridge.sbc": "c9b368eb43fe90f49",
+      "bridge.change": "c1da3c5f1985d9f9c",
+      "oi.2023": "c627a779fcf1bc1c9",
+      "oi.2024": "cb931937c9e238b24",
+      "sbc_only.2023": "c31f5afa33c529136",
+      "sbc_only.2024": "cad0b64caef60e613",
+      "revenue.2023": "cb44a317e975ee068",
+      "revenue.2024": "c7fe9fb4f998208e9",
+      "change.revenue": "c376d35823ab8ecb5",
+      "ocf.2023": "c0560220aabfe9dce",
+      "ocf.2024": "ce0a356e52fa3a19b",
+      "change.ocf": "c00ed9e5a02d0b19d",
+      "deferred_current.2023": "cec8158ffd54a7398",
+      "deferred_current.2024": "cb1145d12313a2949",
+      "change.deferred_current": "c55f740d1663b56a1",
+      "deferred_noncurrent.2023": "cab020ffd703308e7",
+      "deferred_noncurrent.2024": "c019b4f8d7c9d3a70",
+      "change.deferred_noncurrent": "c89206832be9b8ada",
+      "cf_deferred.2023": "c7c9a35260aed89e1",
+      "cf_deferred.2024": "c5bca577ad6680ded",
+      "change.cf_deferred": "cf7bcb2e7add6ba08",
+      "cf_sbc.2023": "cdf048337ccca6553",
+      "cf_sbc.2024": "c492b61b5883c9818",
+      "change.cf_sbc": "c2bfeb8bcb4f0cf11",
+      "deferred.2023": "cd2736636b89ba1ff",
+      "deferred.2024": "c6f084fa5e43f7bc7",
+      "change.deferred": "cad54c0448e2b401d",
+      "change.marketing": "cf64e1228fe7e916f",
+      "change.ga": "c7a2add688618e6bf"
+    }
+  },
+  "calculations": {
+    "c627a779fcf1bc1c9": {
+      "key": "oi.2023",
+      "label": "Operating income (loss)",
+      "inputs": [
+        "oi.2023"
+      ],
+      "formula": "Signed XBRL 13,047 × +1 × 10^3 ÷ 1,000,000",
+      "value": "13.047",
+      "unit": "USD millions",
+      "sources": [
+        "oi"
+      ],
+      "id": "c627a779fcf1bc1c9"
+    },
+    "cb931937c9e238b24": {
+      "key": "oi.2024",
+      "label": "Operating income (loss)",
+      "inputs": [
+        "oi.2024"
+      ],
+      "formula": "Signed XBRL 18,683 × +1 × 10^3 ÷ 1,000,000",
+      "value": "18.683",
+      "unit": "USD millions",
+      "sources": [
+        "oi"
+      ],
+      "id": "cb931937c9e238b24"
+    },
+    "c88171cdd2b872b64": {
+      "key": "bridge.revenue",
+      "label": "Revenue",
+      "inputs": [
+        "revenue.2024",
+        "revenue.2023"
+      ],
+      "formula": "revenue.2024 − revenue.2023",
+      "value": "-0.208",
+      "unit": "USD millions",
+      "sources": [
+        "revenue"
+      ],
+      "id": "c88171cdd2b872b64"
+    },
+    "cc61e0fdd5639d3b9": {
+      "key": "bridge.cost",
+      "label": "Cost of revenue",
+      "inputs": [
+        "cost.2023",
+        "sbc_cost.2023",
+        "cost.2024",
+        "sbc_cost.2024"
+      ],
+      "formula": "(cost.2023 − sbc_cost.2023) − (cost.2024 − sbc_cost.2024)",
+      "value": "0.606",
+      "unit": "USD millions",
+      "sources": [
+        "cost",
+        "sbc_cost"
+      ],
+      "id": "cc61e0fdd5639d3b9"
+    },
+    "c9edb9275f5ce4b9e": {
+      "key": "bridge.rd",
+      "label": "Research & development",
+      "inputs": [
+        "rd.2023",
+        "sbc_rd.2023",
+        "rd.2024",
+        "sbc_rd.2024"
+      ],
+      "formula": "(rd.2023 − sbc_rd.2023) − (rd.2024 − sbc_rd.2024)",
+      "value": "-4.352",
+      "unit": "USD millions",
+      "sources": [
+        "rd",
+        "sbc_rd"
+      ],
+      "id": "c9edb9275f5ce4b9e"
+    },
+    "c14e1629fde6a4b68": {
+      "key": "bridge.marketing",
+      "label": "Sales & marketing",
+      "inputs": [
+        "marketing.2023",
+        "sbc_marketing.2023",
+        "marketing.2024",
+        "sbc_marketing.2024"
+      ],
+      "formula": "(marketing.2023 − sbc_marketing.2023) − (marketing.2024 − sbc_marketing.2024)",
+      "value": "27.941",
+      "unit": "USD millions",
+      "sources": [
+        "marketing",
+        "sbc_marketing"
+      ],
+      "id": "c14e1629fde6a4b68"
+    },
+    "c67594423a1dea75a": {
+      "key": "bridge.ga",
+      "label": "General & administrative",
+      "inputs": [
+        "ga.2023",
+        "sbc_ga.2023",
+        "ga.2024",
+        "sbc_ga.2024"
+      ],
+      "formula": "(ga.2023 − sbc_ga.2023) − (ga.2024 − sbc_ga.2024)",
+      "value": "-0.778",
+      "unit": "USD millions",
+      "sources": [
+        "ga",
+        "sbc_ga"
+      ],
+      "id": "c67594423a1dea75a"
+    },
+    "c022ef5833b04c01a": {
+      "key": "bridge.depreciation",
+      "label": "Depreciation",
+      "inputs": [
+        "depreciation.2023",
+        "depreciation.2024"
+      ],
+      "formula": "depreciation.2023 − depreciation.2024",
+      "value": "1.641",
+      "unit": "USD millions",
+      "sources": [
+        "depreciation"
+      ],
+      "id": "c022ef5833b04c01a"
+    },
+    "cb595ec2504418af8": {
+      "key": "bridge.amortization",
+      "label": "Amortization",
+      "inputs": [
+        "amortization.2023",
+        "amortization.2024"
+      ],
+      "formula": "amortization.2023 − amortization.2024",
+      "value": "1.449",
+      "unit": "USD millions",
+      "sources": [
+        "amortization"
+      ],
+      "id": "cb595ec2504418af8"
+    },
+    "c9b368eb43fe90f49": {
+      "key": "bridge.sbc",
+      "label": "Stock-based compensation",
+      "inputs": [
+        "sbc.2023",
+        "sbc.2024"
+      ],
+      "formula": "sbc.2023 − sbc.2024",
+      "value": "-20.663",
+      "unit": "USD millions",
+      "sources": [
+        "sbc"
+      ],
+      "id": "c9b368eb43fe90f49"
+    },
+    "c1da3c5f1985d9f9c": {
+      "key": "bridge.change",
+      "label": "Operating income improvement",
+      "inputs": [
+        "oi.2024",
+        "oi.2023"
+      ],
+      "formula": "oi.2024 − oi.2023",
+      "value": "5.636",
+      "unit": "USD millions",
+      "sources": [
+        "oi"
+      ],
+      "id": "c1da3c5f1985d9f9c"
+    },
+    "c376d35823ab8ecb5": {
+      "key": "change.revenue",
+      "label": "Change in revenue",
+      "inputs": [
+        "revenue.2024",
+        "revenue.2023"
+      ],
+      "formula": "revenue.2024 − revenue.2023",
+      "value": "-0.208",
+      "unit": "USD millions",
+      "sources": [
+        "revenue"
+      ],
+      "id": "c376d35823ab8ecb5"
+    },
+    "c7a2add688618e6bf": {
+      "key": "change.ga",
+      "label": "Change in General and administrative expense",
+      "inputs": [
+        "ga.2024",
+        "ga.2023"
+      ],
+      "formula": "ga.2024 − ga.2023",
+      "value": "27.410",
+      "unit": "USD millions",
+      "sources": [
+        "ga"
+      ],
+      "id": "c7a2add688618e6bf"
+    },
+    "cf64e1228fe7e916f": {
+      "key": "change.marketing",
+      "label": "Change in Sales and marketing expense",
+      "inputs": [
+        "marketing.2024",
+        "marketing.2023"
+      ],
+      "formula": "marketing.2024 − marketing.2023",
+      "value": "-31.618",
+      "unit": "USD millions",
+      "sources": [
+        "marketing"
+      ],
+      "id": "cf64e1228fe7e916f"
+    },
+    "cb44a317e975ee068": {
+      "key": "revenue.2023",
+      "label": "Revenue",
+      "inputs": [
+        "revenue.2023"
+      ],
+      "formula": "Signed XBRL 417,214 × +1 × 10^3 ÷ 1,000,000",
+      "value": "417.214",
+      "unit": "USD millions",
+      "sources": [
+        "revenue"
+      ],
+      "id": "cb44a317e975ee068"
+    },
+    "c7fe9fb4f998208e9": {
+      "key": "revenue.2024",
+      "label": "Revenue",
+      "inputs": [
+        "revenue.2024"
+      ],
+      "formula": "Signed XBRL 417,006 × +1 × 10^3 ÷ 1,000,000",
+      "value": "417.006",
+      "unit": "USD millions",
+      "sources": [
+        "revenue"
+      ],
+      "id": "c7fe9fb4f998208e9"
+    },
+    "c0560220aabfe9dce": {
+      "key": "ocf.2023",
+      "label": "Net cash provided by (used in) operating activities",
+      "inputs": [
+        "ocf.2023"
+      ],
+      "formula": "Signed XBRL 37,785 × +1 × 10^3 ÷ 1,000,000",
+      "value": "37.785",
+      "unit": "USD millions",
+      "sources": [
+        "ocf"
+      ],
+      "id": "c0560220aabfe9dce"
+    },
+    "ce0a356e52fa3a19b": {
+      "key": "ocf.2024",
+      "label": "Net cash provided by (used in) operating activities",
+      "inputs": [
+        "ocf.2024"
+      ],
+      "formula": "Signed XBRL 56,861 × +1 × 10^3 ÷ 1,000,000",
+      "value": "56.861",
+      "unit": "USD millions",
+      "sources": [
+        "ocf"
+      ],
+      "id": "ce0a356e52fa3a19b"
+    },
+    "c00ed9e5a02d0b19d": {
+      "key": "change.ocf",
+      "label": "Change in ocf",
+      "inputs": [
+        "ocf.2024",
+        "ocf.2023"
+      ],
+      "formula": "ocf.2024 − ocf.2023",
+      "value": "19.076",
+      "unit": "USD millions",
+      "sources": [
+        "ocf"
+      ],
+      "id": "c00ed9e5a02d0b19d"
+    },
+    "cec8158ffd54a7398": {
+      "key": "deferred_current.2023",
+      "label": "Deferred revenue",
+      "inputs": [
+        "deferred_current.2023"
+      ],
+      "formula": "Signed XBRL 168,610 × +1 × 10^3 ÷ 1,000,000",
+      "value": "168.610",
+      "unit": "USD millions",
+      "sources": [
+        "deferred_current"
+      ],
+      "id": "cec8158ffd54a7398"
+    },
+    "cb1145d12313a2949": {
+      "key": "deferred_current.2024",
+      "label": "Deferred revenue",
+      "inputs": [
+        "deferred_current.2024"
+      ],
+      "formula": "Signed XBRL 161,923 × +1 × 10^3 ÷ 1,000,000",
+      "value": "161.923",
+      "unit": "USD millions",
+      "sources": [
+        "deferred_current"
+      ],
+      "id": "cb1145d12313a2949"
+    },
+    "c55f740d1663b56a1": {
+      "key": "change.deferred_current",
+      "label": "Change in deferred current",
+      "inputs": [
+        "deferred_current.2024",
+        "deferred_current.2023"
+      ],
+      "formula": "deferred_current.2024 − deferred_current.2023",
+      "value": "-6.687",
+      "unit": "USD millions",
+      "sources": [
+        "deferred_current"
+      ],
+      "id": "c55f740d1663b56a1"
+    },
+    "cab020ffd703308e7": {
+      "key": "deferred_noncurrent.2023",
+      "label": "Other long-term liabilities",
+      "inputs": [
+        "deferred_noncurrent.2023"
+      ],
+      "formula": "Signed XBRL 1,216 × +1 × 10^3 ÷ 1,000,000",
+      "value": "1.216",
+      "unit": "USD millions",
+      "sources": [
+        "deferred_noncurrent"
+      ],
+      "id": "cab020ffd703308e7"
+    },
+    "c019b4f8d7c9d3a70": {
+      "key": "deferred_noncurrent.2024",
+      "label": "Other long-term liabilities",
+      "inputs": [
+        "deferred_noncurrent.2024"
+      ],
+      "formula": "Signed XBRL 512 × +1 × 10^3 ÷ 1,000,000",
+      "value": "0.512",
+      "unit": "USD millions",
+      "sources": [
+        "deferred_noncurrent"
+      ],
+      "id": "c019b4f8d7c9d3a70"
+    },
+    "c89206832be9b8ada": {
+      "key": "change.deferred_noncurrent",
+      "label": "Change in deferred noncurrent",
+      "inputs": [
+        "deferred_noncurrent.2024",
+        "deferred_noncurrent.2023"
+      ],
+      "formula": "deferred_noncurrent.2024 − deferred_noncurrent.2023",
+      "value": "-0.704",
+      "unit": "USD millions",
+      "sources": [
+        "deferred_noncurrent"
+      ],
+      "id": "c89206832be9b8ada"
+    },
+    "c7c9a35260aed89e1": {
+      "key": "cf_deferred.2023",
+      "label": "Deferred revenue",
+      "inputs": [
+        "cf_deferred.2023"
+      ],
+      "formula": "Signed XBRL 4,128 × +1 × 10^3 ÷ 1,000,000",
+      "value": "4.128",
+      "unit": "USD millions",
+      "sources": [
+        "cf_deferred"
+      ],
+      "id": "c7c9a35260aed89e1"
+    },
+    "c5bca577ad6680ded": {
+      "key": "cf_deferred.2024",
+      "label": "Deferred revenue",
+      "inputs": [
+        "cf_deferred.2024"
+      ],
+      "formula": "Signed XBRL 5,338 × -1 × 10^3 ÷ 1,000,000",
+      "value": "-5.338",
+      "unit": "USD millions",
+      "sources": [
+        "cf_deferred"
+      ],
+      "id": "c5bca577ad6680ded"
+    },
+    "cf7bcb2e7add6ba08": {
+      "key": "change.cf_deferred",
+      "label": "Change in cf deferred",
+      "inputs": [
+        "cf_deferred.2024",
+        "cf_deferred.2023"
+      ],
+      "formula": "cf_deferred.2024 − cf_deferred.2023",
+      "value": "-9.466",
+      "unit": "USD millions",
+      "sources": [
+        "cf_deferred"
+      ],
+      "id": "cf7bcb2e7add6ba08"
+    },
+    "cdf048337ccca6553": {
+      "key": "cf_sbc.2023",
+      "label": "Stock-based compensation expense",
+      "inputs": [
+        "cf_sbc.2023"
+      ],
+      "formula": "Signed XBRL 12,042 × +1 × 10^3 ÷ 1,000,000",
+      "value": "12.042",
+      "unit": "USD millions",
+      "sources": [
+        "cf_sbc"
+      ],
+      "id": "cdf048337ccca6553"
+    },
+    "c492b61b5883c9818": {
+      "key": "cf_sbc.2024",
+      "label": "Stock-based compensation expense",
+      "inputs": [
+        "cf_sbc.2024"
+      ],
+      "formula": "Signed XBRL 32,705 × +1 × 10^3 ÷ 1,000,000",
+      "value": "32.705",
+      "unit": "USD millions",
+      "sources": [
+        "cf_sbc"
+      ],
+      "id": "c492b61b5883c9818"
+    },
+    "c2bfeb8bcb4f0cf11": {
+      "key": "change.cf_sbc",
+      "label": "Change in cf sbc",
+      "inputs": [
+        "cf_sbc.2024",
+        "cf_sbc.2023"
+      ],
+      "formula": "cf_sbc.2024 − cf_sbc.2023",
+      "value": "20.663",
+      "unit": "USD millions",
+      "sources": [
+        "cf_sbc"
+      ],
+      "id": "c2bfeb8bcb4f0cf11"
+    },
+    "cd2736636b89ba1ff": {
+      "key": "deferred.2023",
+      "label": "Total deferred revenue",
+      "inputs": [
+        "deferred_current.2023",
+        "deferred_noncurrent.2023"
+      ],
+      "formula": "deferred_current.2023 + deferred_noncurrent.2023",
+      "value": "169.826",
+      "unit": "USD millions",
+      "sources": [
+        "deferred_current",
+        "deferred_noncurrent"
+      ],
+      "id": "cd2736636b89ba1ff"
+    },
+    "c6f084fa5e43f7bc7": {
+      "key": "deferred.2024",
+      "label": "Total deferred revenue",
+      "inputs": [
+        "deferred_current.2024",
+        "deferred_noncurrent.2024"
+      ],
+      "formula": "deferred_current.2024 + deferred_noncurrent.2024",
+      "value": "162.435",
+      "unit": "USD millions",
+      "sources": [
+        "deferred_current",
+        "deferred_noncurrent"
+      ],
+      "id": "c6f084fa5e43f7bc7"
+    },
+    "cad54c0448e2b401d": {
+      "key": "change.deferred",
+      "label": "Movement in total deferred revenue",
+      "inputs": [
+        "deferred_current.2024",
+        "deferred_noncurrent.2024",
+        "deferred_current.2023",
+        "deferred_noncurrent.2023"
+      ],
+      "formula": "deferred_current.2024 + deferred_noncurrent.2024 − deferred_current.2023 − deferred_noncurrent.2023",
+      "value": "-7.391",
+      "unit": "USD millions",
+      "sources": [
+        "deferred_current",
+        "deferred_noncurrent"
+      ],
+      "id": "cad54c0448e2b401d"
+    },
+    "c31f5afa33c529136": {
+      "key": "sbc_only.2023",
+      "label": "Operating income plus SBC",
+      "inputs": [
+        "oi.2023",
+        "sbc.2023"
+      ],
+      "formula": "oi.2023 + sbc.2023",
+      "value": "25.089",
+      "unit": "USD millions",
+      "sources": [
+        "oi",
+        "sbc"
+      ],
+      "id": "c31f5afa33c529136"
+    },
+    "cad0b64caef60e613": {
+      "key": "sbc_only.2024",
+      "label": "Operating income plus SBC",
+      "inputs": [
+        "oi.2024",
+        "sbc.2024"
+      ],
+      "formula": "oi.2024 + sbc.2024",
+      "value": "51.388",
+      "unit": "USD millions",
+      "sources": [
+        "oi",
+        "sbc"
+      ],
+      "id": "cad0b64caef60e613"
+    }
+  },
+  "model": "Reviewed saved example",
+  "prompt_version": "editorial-v1",
+  "snapshot": "d579459fd7893349c345d3f79eba92af752b61b100b52087c5844d123ce87c82",
+  "evidence": {
+    "facts": {
+      "amortization.2023": {
+        "id": "amortization.2023",
+        "metric": "amortization",
+        "year": 2023,
+        "value": "2.839",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "2,839",
+        "sign": "+",
+        "displayed": "2,839",
+        "label": "Amortization of intangibles",
+        "section": "Statement of operations",
+        "source": "amortization",
+        "anchor": "f-150",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-150",
+        "concept": "us-gaap:AmortizationOfIntangibleAssets",
+        "context": "c-11",
+        "start": "2023-01-01",
+        "end": "2023-12-31",
+        "dimensions": []
+      },
+      "amortization.2024": {
+        "id": "amortization.2024",
+        "metric": "amortization",
+        "year": 2024,
+        "value": "1.390",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "1,390",
+        "sign": "+",
+        "displayed": "1,390",
+        "label": "Amortization of intangibles",
+        "section": "Statement of operations",
+        "source": "amortization",
+        "anchor": "f-149",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-149",
+        "concept": "us-gaap:AmortizationOfIntangibleAssets",
+        "context": "c-1",
+        "start": "2024-01-01",
+        "end": "2024-12-31",
+        "dimensions": []
+      },
+      "cf_deferred.2023": {
+        "id": "cf_deferred.2023",
+        "metric": "cf_deferred",
+        "year": 2023,
+        "value": "4.128",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "4,128",
+        "sign": "+",
+        "displayed": "4,128",
+        "label": "Deferred revenue",
+        "section": "Statement of cash flows",
+        "source": "cf_deferred",
+        "anchor": "f-319",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-319",
+        "concept": "us-gaap:IncreaseDecreaseInContractWithCustomerLiability",
+        "context": "c-11",
+        "start": "2023-01-01",
+        "end": "2023-12-31",
+        "dimensions": []
+      },
+      "cf_deferred.2024": {
+        "id": "cf_deferred.2024",
+        "metric": "cf_deferred",
+        "year": 2024,
+        "value": "-5.338",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "5,338",
+        "sign": "-",
+        "displayed": "(5,338)",
+        "label": "Deferred revenue",
+        "section": "Statement of cash flows",
+        "source": "cf_deferred",
+        "anchor": "f-318",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-318",
+        "concept": "us-gaap:IncreaseDecreaseInContractWithCustomerLiability",
+        "context": "c-1",
+        "start": "2024-01-01",
+        "end": "2024-12-31",
+        "dimensions": []
+      },
+      "cf_sbc.2023": {
+        "id": "cf_sbc.2023",
+        "metric": "cf_sbc",
+        "year": 2023,
+        "value": "12.042",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "12,042",
+        "sign": "+",
+        "displayed": "12,042",
+        "label": "Stock-based compensation expense",
+        "section": "Statement of cash flows",
+        "source": "cf_sbc",
+        "anchor": "f-289",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-289",
+        "concept": "us-gaap:ShareBasedCompensation",
+        "context": "c-11",
+        "start": "2023-01-01",
+        "end": "2023-12-31",
+        "dimensions": []
+      },
+      "cf_sbc.2024": {
+        "id": "cf_sbc.2024",
+        "metric": "cf_sbc",
+        "year": 2024,
+        "value": "32.705",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "32,705",
+        "sign": "+",
+        "displayed": "32,705",
+        "label": "Stock-based compensation expense",
+        "section": "Statement of cash flows",
+        "source": "cf_sbc",
+        "anchor": "f-288",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-288",
+        "concept": "us-gaap:ShareBasedCompensation",
+        "context": "c-1",
+        "start": "2024-01-01",
+        "end": "2024-12-31",
+        "dimensions": []
+      },
+      "cost.2023": {
+        "id": "cost.2023",
+        "metric": "cost",
+        "year": 2023,
+        "value": "91.576",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "91,576",
+        "sign": "+",
+        "displayed": "91,576",
+        "label": "Cost of revenue (exclusive of depreciation shown separately below)",
+        "section": "Statement of operations",
+        "source": "cost",
+        "anchor": "f-132",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-132",
+        "concept": "us-gaap:CostOfGoodsAndServicesSold",
+        "context": "c-11",
+        "start": "2023-01-01",
+        "end": "2023-12-31",
+        "dimensions": []
+      },
+      "cost.2024": {
+        "id": "cost.2024",
+        "metric": "cost",
+        "year": 2024,
+        "value": "90.731",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "90,731",
+        "sign": "+",
+        "displayed": "90,731",
+        "label": "Cost of revenue (exclusive of depreciation shown separately below)",
+        "section": "Statement of operations",
+        "source": "cost",
+        "anchor": "f-131",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-131",
+        "concept": "us-gaap:CostOfGoodsAndServicesSold",
+        "context": "c-1",
+        "start": "2024-01-01",
+        "end": "2024-12-31",
+        "dimensions": []
+      },
+      "deferred_current.2023": {
+        "id": "deferred_current.2023",
+        "metric": "deferred_current",
+        "year": 2023,
+        "value": "168.610",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "168,610",
+        "sign": "+",
+        "displayed": "168,610",
+        "label": "Deferred revenue",
+        "section": "Note 3 · Revenue",
+        "source": "deferred_current",
+        "anchor": "f-465",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-465",
+        "concept": "us-gaap:ContractWithCustomerLiabilityCurrent",
+        "context": "c-6",
+        "start": null,
+        "end": "2023-12-31",
+        "dimensions": []
+      },
+      "deferred_current.2024": {
+        "id": "deferred_current.2024",
+        "metric": "deferred_current",
+        "year": 2024,
+        "value": "161.923",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "161,923",
+        "sign": "+",
+        "displayed": "161,923",
+        "label": "Deferred revenue",
+        "section": "Note 3 · Revenue",
+        "source": "deferred_current",
+        "anchor": "f-464",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-464",
+        "concept": "us-gaap:ContractWithCustomerLiabilityCurrent",
+        "context": "c-5",
+        "start": null,
+        "end": "2024-12-31",
+        "dimensions": []
+      },
+      "deferred_noncurrent.2023": {
+        "id": "deferred_noncurrent.2023",
+        "metric": "deferred_noncurrent",
+        "year": 2023,
+        "value": "1.216",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "1,216",
+        "sign": "+",
+        "displayed": "1,216",
+        "label": "Other long-term liabilities",
+        "section": "Note 3 · Revenue",
+        "source": "deferred_noncurrent",
+        "anchor": "f-467",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-467",
+        "concept": "us-gaap:ContractWithCustomerLiabilityNoncurrent",
+        "context": "c-6",
+        "start": null,
+        "end": "2023-12-31",
+        "dimensions": []
+      },
+      "deferred_noncurrent.2024": {
+        "id": "deferred_noncurrent.2024",
+        "metric": "deferred_noncurrent",
+        "year": 2024,
+        "value": "0.512",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "512",
+        "sign": "+",
+        "displayed": "512",
+        "label": "Other long-term liabilities",
+        "section": "Note 3 · Revenue",
+        "source": "deferred_noncurrent",
+        "anchor": "f-466",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-466",
+        "concept": "us-gaap:ContractWithCustomerLiabilityNoncurrent",
+        "context": "c-5",
+        "start": null,
+        "end": "2024-12-31",
+        "dimensions": []
+      },
+      "depreciation.2023": {
+        "id": "depreciation.2023",
+        "metric": "depreciation",
+        "year": 2023,
+        "value": "1.997",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "1,997",
+        "sign": "+",
+        "displayed": "1,997",
+        "label": "Depreciation",
+        "section": "Statement of operations",
+        "source": "depreciation",
+        "anchor": "f-147",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-147",
+        "concept": "us-gaap:Depreciation",
+        "context": "c-11",
+        "start": "2023-01-01",
+        "end": "2023-12-31",
+        "dimensions": []
+      },
+      "depreciation.2024": {
+        "id": "depreciation.2024",
+        "metric": "depreciation",
+        "year": 2024,
+        "value": "0.356",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "356",
+        "sign": "+",
+        "displayed": "356",
+        "label": "Depreciation",
+        "section": "Statement of operations",
+        "source": "depreciation",
+        "anchor": "f-146",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-146",
+        "concept": "us-gaap:Depreciation",
+        "context": "c-1",
+        "start": "2024-01-01",
+        "end": "2024-12-31",
+        "dimensions": []
+      },
+      "ga.2023": {
+        "id": "ga.2023",
+        "metric": "ga",
+        "year": 2023,
+        "value": "49.194",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "49,194",
+        "sign": "+",
+        "displayed": "49,194",
+        "label": "General and administrative expense",
+        "section": "Statement of operations",
+        "source": "ga",
+        "anchor": "f-144",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-144",
+        "concept": "us-gaap:GeneralAndAdministrativeExpense",
+        "context": "c-11",
+        "start": "2023-01-01",
+        "end": "2023-12-31",
+        "dimensions": []
+      },
+      "ga.2024": {
+        "id": "ga.2024",
+        "metric": "ga",
+        "year": 2024,
+        "value": "76.604",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "76,604",
+        "sign": "+",
+        "displayed": "76,604",
+        "label": "General and administrative expense",
+        "section": "Statement of operations",
+        "source": "ga",
+        "anchor": "f-143",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-143",
+        "concept": "us-gaap:GeneralAndAdministrativeExpense",
+        "context": "c-1",
+        "start": "2024-01-01",
+        "end": "2024-12-31",
+        "dimensions": []
+      },
+      "marketing.2023": {
+        "id": "marketing.2023",
+        "metric": "marketing",
+        "year": 2023,
+        "value": "151.487",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "151,487",
+        "sign": "+",
+        "displayed": "151,487",
+        "label": "Sales and marketing expense",
+        "section": "Statement of operations",
+        "source": "marketing",
+        "anchor": "f-141",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-141",
+        "concept": "us-gaap:SellingAndMarketingExpense",
+        "context": "c-11",
+        "start": "2023-01-01",
+        "end": "2023-12-31",
+        "dimensions": []
+      },
+      "marketing.2024": {
+        "id": "marketing.2024",
+        "metric": "marketing",
+        "year": 2024,
+        "value": "119.869",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "119,869",
+        "sign": "+",
+        "displayed": "119,869",
+        "label": "Sales and marketing expense",
+        "section": "Statement of operations",
+        "source": "marketing",
+        "anchor": "f-140",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-140",
+        "concept": "us-gaap:SellingAndMarketingExpense",
+        "context": "c-1",
+        "start": "2024-01-01",
+        "end": "2024-12-31",
+        "dimensions": []
+      },
+      "ocf.2023": {
+        "id": "ocf.2023",
+        "metric": "ocf",
+        "year": 2023,
+        "value": "37.785",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "37,785",
+        "sign": "+",
+        "displayed": "37,785",
+        "label": "Net cash provided by (used in) operating activities",
+        "section": "Statement of cash flows",
+        "source": "ocf",
+        "anchor": "f-322",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-322",
+        "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+        "context": "c-11",
+        "start": "2023-01-01",
+        "end": "2023-12-31",
+        "dimensions": []
+      },
+      "ocf.2024": {
+        "id": "ocf.2024",
+        "metric": "ocf",
+        "year": 2024,
+        "value": "56.861",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "56,861",
+        "sign": "+",
+        "displayed": "56,861",
+        "label": "Net cash provided by (used in) operating activities",
+        "section": "Statement of cash flows",
+        "source": "ocf",
+        "anchor": "f-321",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-321",
+        "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+        "context": "c-1",
+        "start": "2024-01-01",
+        "end": "2024-12-31",
+        "dimensions": []
+      },
+      "oi.2023": {
+        "id": "oi.2023",
+        "metric": "oi",
+        "year": 2023,
+        "value": "13.047",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "13,047",
+        "sign": "+",
+        "displayed": "13,047",
+        "label": "Operating income (loss)",
+        "section": "Statement of operations",
+        "source": "oi",
+        "anchor": "f-156",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-156",
+        "concept": "us-gaap:OperatingIncomeLoss",
+        "context": "c-11",
+        "start": "2023-01-01",
+        "end": "2023-12-31",
+        "dimensions": []
+      },
+      "oi.2024": {
+        "id": "oi.2024",
+        "metric": "oi",
+        "year": 2024,
+        "value": "18.683",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "18,683",
+        "sign": "+",
+        "displayed": "18,683",
+        "label": "Operating income (loss)",
+        "section": "Statement of operations",
+        "source": "oi",
+        "anchor": "f-155",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-155",
+        "concept": "us-gaap:OperatingIncomeLoss",
+        "context": "c-1",
+        "start": "2024-01-01",
+        "end": "2024-12-31",
+        "dimensions": []
+      },
+      "rd.2023": {
+        "id": "rd.2023",
+        "metric": "rd",
+        "year": 2023,
+        "value": "107.074",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "107,074",
+        "sign": "+",
+        "displayed": "107,074",
+        "label": "Research and development expense",
+        "section": "Statement of operations",
+        "source": "rd",
+        "anchor": "f-138",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-138",
+        "concept": "us-gaap:ResearchAndDevelopmentExpense",
+        "context": "c-11",
+        "start": "2023-01-01",
+        "end": "2023-12-31",
+        "dimensions": []
+      },
+      "rd.2024": {
+        "id": "rd.2024",
+        "metric": "rd",
+        "year": 2024,
+        "value": "109.373",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "109,373",
+        "sign": "+",
+        "displayed": "109,373",
+        "label": "Research and development expense",
+        "section": "Statement of operations",
+        "source": "rd",
+        "anchor": "f-137",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-137",
+        "concept": "us-gaap:ResearchAndDevelopmentExpense",
+        "context": "c-1",
+        "start": "2024-01-01",
+        "end": "2024-12-31",
+        "dimensions": []
+      },
+      "revenue.2023": {
+        "id": "revenue.2023",
+        "metric": "revenue",
+        "year": 2023,
+        "value": "417.214",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "417,214",
+        "sign": "+",
+        "displayed": "417,214",
+        "label": "Revenue",
+        "section": "Statement of operations",
+        "source": "revenue",
+        "anchor": "f-129",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-129",
+        "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "context": "c-11",
+        "start": "2023-01-01",
+        "end": "2023-12-31",
+        "dimensions": []
+      },
+      "revenue.2024": {
+        "id": "revenue.2024",
+        "metric": "revenue",
+        "year": 2024,
+        "value": "417.006",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "417,006",
+        "sign": "+",
+        "displayed": "417,006",
+        "label": "Revenue",
+        "section": "Statement of operations",
+        "source": "revenue",
+        "anchor": "f-128",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-128",
+        "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "context": "c-1",
+        "start": "2024-01-01",
+        "end": "2024-12-31",
+        "dimensions": []
+      },
+      "sbc.2023": {
+        "id": "sbc.2023",
+        "metric": "sbc",
+        "year": 2023,
+        "value": "12.042",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "12,042",
+        "sign": "+",
+        "displayed": "12,042",
+        "label": "Total stock-based compensation expense",
+        "section": "Statement of operations",
+        "source": "sbc",
+        "anchor": "f-192",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-192",
+        "concept": "us-gaap:AllocatedShareBasedCompensationExpense",
+        "context": "c-11",
+        "start": "2023-01-01",
+        "end": "2023-12-31",
+        "dimensions": []
+      },
+      "sbc.2024": {
+        "id": "sbc.2024",
+        "metric": "sbc",
+        "year": 2024,
+        "value": "32.705",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "32,705",
+        "sign": "+",
+        "displayed": "32,705",
+        "label": "Total stock-based compensation expense",
+        "section": "Statement of operations",
+        "source": "sbc",
+        "anchor": "f-191",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-191",
+        "concept": "us-gaap:AllocatedShareBasedCompensationExpense",
+        "context": "c-1",
+        "start": "2024-01-01",
+        "end": "2024-12-31",
+        "dimensions": []
+      },
+      "sbc_cost.2023": {
+        "id": "sbc_cost.2023",
+        "metric": "sbc_cost",
+        "year": 2023,
+        "value": "0.996",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "996",
+        "sign": "+",
+        "displayed": "996",
+        "label": "Cost of revenue",
+        "section": "Statement of operations",
+        "source": "sbc_cost",
+        "anchor": "f-180",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-180",
+        "concept": "us-gaap:AllocatedShareBasedCompensationExpense",
+        "context": "c-14",
+        "start": "2023-01-01",
+        "end": "2023-12-31",
+        "dimensions": [
+          "us-gaap:CostOfSalesMember"
+        ]
+      },
+      "sbc_cost.2024": {
+        "id": "sbc_cost.2024",
+        "metric": "sbc_cost",
+        "year": 2024,
+        "value": "0.757",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "757",
+        "sign": "+",
+        "displayed": "757",
+        "label": "Cost of revenue",
+        "section": "Statement of operations",
+        "source": "sbc_cost",
+        "anchor": "f-179",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-179",
+        "concept": "us-gaap:AllocatedShareBasedCompensationExpense",
+        "context": "c-13",
+        "start": "2024-01-01",
+        "end": "2024-12-31",
+        "dimensions": [
+          "us-gaap:CostOfSalesMember"
+        ]
+      },
+      "sbc_ga.2023": {
+        "id": "sbc_ga.2023",
+        "metric": "sbc_ga",
+        "year": 2023,
+        "value": "-14.368",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "14,368",
+        "sign": "-",
+        "displayed": "(14,368)",
+        "label": "General and administrative expense",
+        "section": "Statement of operations",
+        "source": "sbc_ga",
+        "anchor": "f-189",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-189",
+        "concept": "us-gaap:AllocatedShareBasedCompensationExpense",
+        "context": "c-23",
+        "start": "2023-01-01",
+        "end": "2023-12-31",
+        "dimensions": [
+          "us-gaap:GeneralAndAdministrativeExpenseMember"
+        ]
+      },
+      "sbc_ga.2024": {
+        "id": "sbc_ga.2024",
+        "metric": "sbc_ga",
+        "year": 2024,
+        "value": "12.264",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "12,264",
+        "sign": "+",
+        "displayed": "12,264",
+        "label": "General and administrative expense",
+        "section": "Statement of operations",
+        "source": "sbc_ga",
+        "anchor": "f-188",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-188",
+        "concept": "us-gaap:AllocatedShareBasedCompensationExpense",
+        "context": "c-22",
+        "start": "2024-01-01",
+        "end": "2024-12-31",
+        "dimensions": [
+          "us-gaap:GeneralAndAdministrativeExpenseMember"
+        ]
+      },
+      "sbc_marketing.2023": {
+        "id": "sbc_marketing.2023",
+        "metric": "sbc_marketing",
+        "year": 2023,
+        "value": "9.661",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "9,661",
+        "sign": "+",
+        "displayed": "9,661",
+        "label": "Sales and marketing expense",
+        "section": "Statement of operations",
+        "source": "sbc_marketing",
+        "anchor": "f-186",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-186",
+        "concept": "us-gaap:AllocatedShareBasedCompensationExpense",
+        "context": "c-20",
+        "start": "2023-01-01",
+        "end": "2023-12-31",
+        "dimensions": [
+          "us-gaap:SellingAndMarketingExpenseMember"
+        ]
+      },
+      "sbc_marketing.2024": {
+        "id": "sbc_marketing.2024",
+        "metric": "sbc_marketing",
+        "year": 2024,
+        "value": "5.984",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "5,984",
+        "sign": "+",
+        "displayed": "5,984",
+        "label": "Sales and marketing expense",
+        "section": "Statement of operations",
+        "source": "sbc_marketing",
+        "anchor": "f-185",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-185",
+        "concept": "us-gaap:AllocatedShareBasedCompensationExpense",
+        "context": "c-19",
+        "start": "2024-01-01",
+        "end": "2024-12-31",
+        "dimensions": [
+          "us-gaap:SellingAndMarketingExpenseMember"
+        ]
+      },
+      "sbc_rd.2023": {
+        "id": "sbc_rd.2023",
+        "metric": "sbc_rd",
+        "year": 2023,
+        "value": "15.753",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "15,753",
+        "sign": "+",
+        "displayed": "15,753",
+        "label": "Research and development expense",
+        "section": "Statement of operations",
+        "source": "sbc_rd",
+        "anchor": "f-183",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-183",
+        "concept": "us-gaap:AllocatedShareBasedCompensationExpense",
+        "context": "c-17",
+        "start": "2023-01-01",
+        "end": "2023-12-31",
+        "dimensions": [
+          "us-gaap:ResearchAndDevelopmentExpenseMember"
+        ]
+      },
+      "sbc_rd.2024": {
+        "id": "sbc_rd.2024",
+        "metric": "sbc_rd",
+        "year": 2024,
+        "value": "13.700",
+        "unit": "USD millions",
+        "currency": "USD",
+        "scale": 3,
+        "decimals": "-3",
+        "raw": "13,700",
+        "sign": "+",
+        "displayed": "13,700",
+        "label": "Research and development expense",
+        "section": "Statement of operations",
+        "source": "sbc_rd",
+        "anchor": "f-182",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-182",
+        "concept": "us-gaap:AllocatedShareBasedCompensationExpense",
+        "context": "c-16",
+        "start": "2024-01-01",
+        "end": "2024-12-31",
+        "dimensions": [
+          "us-gaap:ResearchAndDevelopmentExpenseMember"
+        ]
+      }
+    },
+    "excerpts": {
+      "e21c8ca1c782cebc1": {
+        "id": "e21c8ca1c782cebc1",
+        "section": "MD&A",
+        "location": "Sales and marketing expense decreased",
+        "text": "Sales and marketing expense decreased $31.6 million, or 21%, due primarily to decreases of $28.0 million in advertising costs as we reduced underperforming spend and shifted to a more organic customer acquisition approach and $3.7 million in stock-based compensation expense driven by executive turnover in 2024.",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#i8cf7dd66ff02453c8ef395e8442b76b2_52",
+        "accession": "0001837686-25-000024",
+        "snapshot": "d579459fd7893349c345d3f79eba92af752b61b100b52087c5844d123ce87c82"
+      },
+      "e4db80774f356c898": {
+        "id": "e4db80774f356c898",
+        "section": "MD&A",
+        "location": "Operating income increased",
+        "text": "Operating income increased $5.6 million primarily due to an increase in gross profit of $0.6 million and a decrease in operating expenses of $5.0 million. The decrease in operating expenses was due primarily to decreases in advertising costs of $28.0 million, partially offset by increases in stock-based compensation expense of $20.9 million and compensation expense and other employee-related costs of $3.8 million. We currently anticipate that operating expenses will increase in 2025 as we expect to continue to invest in our products.",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#i8cf7dd66ff02453c8ef395e8442b76b2_52",
+        "accession": "0001837686-25-000024",
+        "snapshot": "d579459fd7893349c345d3f79eba92af752b61b100b52087c5844d123ce87c82"
+      },
+      "e2ac5e8cdcee409fe": {
+        "id": "e2ac5e8cdcee409fe",
+        "section": "MD&A",
+        "location": "General and administrative expense increased",
+        "text": "General and administrative expense increased $27.4 million, or 56%, due primarily to an increase of $26.6 million in stock-based compensation expense driven by Board and executive turnover in 2023.",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#i8cf7dd66ff02453c8ef395e8442b76b2_52",
+        "accession": "0001837686-25-000024",
+        "snapshot": "d579459fd7893349c345d3f79eba92af752b61b100b52087c5844d123ce87c82"
+      },
+      "ec879877c8511b3b4": {
+        "id": "ec879877c8511b3b4",
+        "section": "Statement of operations",
+        "location": "Operating income (loss)",
+        "text": "Operating income (loss) 18,683 13,047 (82,938)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-155",
+        "accession": "0001837686-25-000024",
+        "snapshot": "d579459fd7893349c345d3f79eba92af752b61b100b52087c5844d123ce87c82"
+      },
+      "e7315d6d75972748e": {
+        "id": "e7315d6d75972748e",
+        "section": "Statement of operations",
+        "location": "Revenue",
+        "text": "Revenue $ 417,006 $ 417,214 $ 433,028",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-128",
+        "accession": "0001837686-25-000024",
+        "snapshot": "d579459fd7893349c345d3f79eba92af752b61b100b52087c5844d123ce87c82"
+      },
+      "ed9ce889aa86a0960": {
+        "id": "ed9ce889aa86a0960",
+        "section": "Statement of operations",
+        "location": "Cost of revenue (exclusive of depreciation shown separately below)",
+        "text": "Cost of revenue (exclusive of depreciation shown separately below) 90,731 91,576 103,595",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-131",
+        "accession": "0001837686-25-000024",
+        "snapshot": "d579459fd7893349c345d3f79eba92af752b61b100b52087c5844d123ce87c82"
+      },
+      "e1876c46ebdbd0560": {
+        "id": "e1876c46ebdbd0560",
+        "section": "Statement of operations",
+        "location": "Cost of revenue",
+        "text": "Cost of revenue $ 757 $ 996 $ 1,000",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-179",
+        "accession": "0001837686-25-000024",
+        "snapshot": "d579459fd7893349c345d3f79eba92af752b61b100b52087c5844d123ce87c82"
+      },
+      "efdd8988911837f91": {
+        "id": "efdd8988911837f91",
+        "section": "Statement of operations",
+        "location": "Sales and marketing expense",
+        "text": "Sales and marketing expense 119,869 151,487 170,401",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-140",
+        "accession": "0001837686-25-000024",
+        "snapshot": "d579459fd7893349c345d3f79eba92af752b61b100b52087c5844d123ce87c82"
+      },
+      "e1545490e8e683917": {
+        "id": "e1545490e8e683917",
+        "section": "Statement of operations",
+        "location": "Sales and marketing expense",
+        "text": "Sales and marketing expense 5,984 9,661 9,986",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-185",
+        "accession": "0001837686-25-000024",
+        "snapshot": "d579459fd7893349c345d3f79eba92af752b61b100b52087c5844d123ce87c82"
+      },
+      "ea4061b1a6368ef3b": {
+        "id": "ea4061b1a6368ef3b",
+        "section": "Statement of operations",
+        "location": "General and administrative expense",
+        "text": "General and administrative expense 76,604 49,194 107,011",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-143",
+        "accession": "0001837686-25-000024",
+        "snapshot": "d579459fd7893349c345d3f79eba92af752b61b100b52087c5844d123ce87c82"
+      },
+      "e532e835c277e73cb": {
+        "id": "e532e835c277e73cb",
+        "section": "MD&A",
+        "location": "Net cash provided by operating activities included net earnings of",
+        "text": "Net cash provided by operating activities included net earnings of $27.0 million adjusted for non-cash items of $39.9 million, partially offset by changes in working capital that used $10.0 million. Changes in working capital primarily consisted of decreases of $5.3 million in deferred revenue and $3.0 million in accounts payable and other liabilities. The decrease in deferred revenue was due primarily to lower Self-Serve & Add-ons and Other bookings, partially offset by growth in Vimeo Enterprise bookings. The decrease in accounts payable and other liabilities was primarily driven by the payment of 2023 annual cash bonuses in 2024, and lease payments, partially offset by accruals for 2024 annual and supplemental cash bonuses.",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#i8cf7dd66ff02453c8ef395e8442b76b2_61",
+        "accession": "0001837686-25-000024",
+        "snapshot": "d579459fd7893349c345d3f79eba92af752b61b100b52087c5844d123ce87c82"
+      },
+      "e6f3395524b26431e": {
+        "id": "e6f3395524b26431e",
+        "section": "Statement of cash flows",
+        "location": "Net cash provided by (used in) operating activities",
+        "text": "Net cash provided by (used in) operating activities 56,861 37,785 (37,071)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-321",
+        "accession": "0001837686-25-000024",
+        "snapshot": "d579459fd7893349c345d3f79eba92af752b61b100b52087c5844d123ce87c82"
+      },
+      "ecaef228efdb10347": {
+        "id": "ecaef228efdb10347",
+        "section": "Statement of cash flows",
+        "location": "Deferred revenue",
+        "text": "Deferred revenue (5,338) 4,128 (2,385)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-318",
+        "accession": "0001837686-25-000024",
+        "snapshot": "d579459fd7893349c345d3f79eba92af752b61b100b52087c5844d123ce87c82"
+      }
+    }
+  }
+}

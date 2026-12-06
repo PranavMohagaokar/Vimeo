@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: vimeo-filing-desk
+    runtime: python
+    region: frankfurt
+    plan: free
+    buildCommand: pip install -r requirements.txt && npm ci --prefix frontend && npm run build --prefix frontend
+    startCommand: python -m diligence.ingest && exec uvicorn diligence.api:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /filings
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.12
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: DATABASE_URL
+        fromDatabase:
+          name: vimeo-diligence-postgres
+          property: connectionString
+databases:
+  - name: vimeo-diligence-postgres
+    region: frankfurt
+    plan: free
+    postgresMajorVersion: "17"
+    ipAllowList: []
