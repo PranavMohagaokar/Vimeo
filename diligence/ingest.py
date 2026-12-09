@@ -1,6 +1,7 @@
 """python -m diligence.ingest [--fetch] [--check-only]"""
 
 import argparse
+import logging
 import os
 import re
 import time
@@ -10,6 +11,8 @@ from tempfile import NamedTemporaryFile
 from . import db
 from .finance import tie_out
 from .source import FILING, URL, parse_filing
+
+log = logging.getLogger(__name__)
 
 
 def fetch():
@@ -33,18 +36,27 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fetch", action="store_true")
     parser.add_argument("--check-only", action="store_true")
+    parser.add_argument("--non-fatal", action="store_true")
     args = parser.parse_args()
     if args.fetch:
         fetch()
     snapshot = parse_filing(FILING.read_bytes())
     print(snapshot.hash, tie_out(snapshot.facts))
     if not args.check_only:
-        with db.connect() as conn:
-            db.schema(conn)
-            db.publish(conn, snapshot)
-        print(
-            f"Published {len(snapshot.facts)} observations and {len(snapshot.excerpts)} excerpts."
-        )
+        try:
+            with db.connect() as conn:
+                db.schema(conn)
+                db.publish(conn, snapshot)
+            print(
+                f"Published {len(snapshot.facts)} observations and {len(snapshot.excerpts)} excerpts."
+            )
+        except Exception as err:
+            if not args.non_fatal:
+                raise
+            log.warning(
+                "Database ingest failed (%s); continuing without database.",
+                type(err).__name__,
+            )
 
 
 if __name__ == "__main__":

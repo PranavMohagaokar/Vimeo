@@ -289,3 +289,43 @@ def test_portable_brief_offline():
         page.get_by_role("button", name="+$5.636M", exact=True).click()
         expect(page.get_by_role("link", name="Open filing at f-155")).to_be_visible()
         browser.close()
+
+
+def _closed_port():
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        return sock.getsockname()[1]
+
+
+@pytest.mark.parametrize("with_closed_db", [False, True])
+def test_app_boots_and_serves_saved_brief_without_reachable_db(
+    monkeypatch, with_closed_db
+):
+    if with_closed_db:
+        port = _closed_port()
+        monkeypatch.setenv(
+            "DATABASE_URL", f"postgresql://vimeo:pw@127.0.0.1:{port}/vimeo"
+        )
+        monkeypatch.setenv("OPENAI_API_KEY", "sk-test-unused")
+    else:
+        monkeypatch.delenv("DATABASE_URL", raising=False)
+        monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+
+    with TestClient(create_app()) as client:
+        assert client.get("/healthz").status_code == 200
+        assert client.get("/").status_code == 200
+        assert client.get("/example").status_code == 200
+        filings = client.get("/filings")
+        assert filings.status_code == 200
+        assert filings.json()["live"] is False
+
+
+def test_ingest_non_fatal_when_db_unreachable(monkeypatch, caplog):
+    import sys
+    from diligence import ingest
+
+    port = _closed_port()
+    monkeypatch.setenv("DATABASE_URL", f"postgresql://vimeo:pw@127.0.0.1:{port}/vimeo")
+    monkeypatch.setattr(sys, "argv", ["diligence.ingest", "--non-fatal"])
+    ingest.main()
+    assert "continuing without database" in caplog.text

@@ -5,8 +5,8 @@ services:
     region: frankfurt
     plan: free
     buildCommand: pip install -r requirements.txt && npm ci --prefix frontend && npm run build --prefix frontend
-    startCommand: python -m diligence.ingest && exec uvicorn diligence.api:app --host 0.0.0.0 --port $PORT --workers 1
-    healthCheckPath: /filings
+    startCommand: python -m diligence.ingest --non-fatal && exec uvicorn diligence.api:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /healthz
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.12
