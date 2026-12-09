@@ -1,8 +1,8 @@
 # Filing Desk · Vimeo financial due diligence
 
-**[Open the Vimeo finance brief on Render](https://vimeo-filing-desk.onrender.com/)**. Click the **+$5.636M** operating income improvement to see its calculation, both years’ inputs, and the original filing.
+**[Open the Vimeo finance brief on Render](https://vimeo-filing-desk.onrender.com/)**. The default brief (`data/saved-brief.json`) is a **hand-reviewed saved example (not agent output)** built on the same deterministic calculator and citation verifier used by live runs. Click the **+$5.636M** operating income improvement to see its calculation, both years’ inputs, and the original filing.
 
-For offline review, download and open [the standalone reviewer brief](Vimeo-finance-brief.html). It contains the same saved example and evidence. Following a link to the SEC requires an internet connection.
+For offline review, download and open [the standalone reviewer brief](Vimeo-finance-brief.html). It contains the same hand-reviewed saved example and evidence. Following a link to the SEC requires an internet connection.
 
 Vimeo's FY2024 operating income rose **$5.636M** on a **$0.208M revenue decline**. Reported sales and marketing expense fell $31.618M. G&A expense rose $27.410M. The operating bridge separates stock-based compensation (SBC) from the four expenses that include it. Click any amount for its signed inputs, formula and filing location. [Vimeo FY2024 Form 10-K, statement of operations](https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-128)
 
@@ -100,7 +100,13 @@ python -m playwright install chromium
 RUN_BROWSER=1 python -m pytest -q
 ```
 
-The first command runs all tests available in the current environment. The full command exercises the benchmark, finance checks, invalid evidence, failed publication, run ownership, rate limits, job recovery, report idempotency, actual PostgreSQL, browser submission/polling, citation drawers and the offline HTML. Automated provider tests use `ScriptedProvider`, which is confined to the test suite. For an installed browser, supply its executable via `BROWSER_EXECUTABLE`.
+The first command runs all unit, calculation and guardrail tests available in the current environment (`tests/test_benchmark.py` runs deterministic calculation and guardrail tests—hard-coded fact IDs, saved-brief checks, and the regex out-of-period check—without calling an LLM). The full command exercises the calculation and guardrail tests, finance checks, invalid evidence, failed publication, run ownership, rate limits, job recovery, report idempotency, actual PostgreSQL, browser submission/polling, citation drawers and the offline HTML. Automated provider tests use `ScriptedProvider`, which is confined to the test suite. For an installed browser, supply its executable via `BROWSER_EXECUTABLE`.
+
+To run the real agent and OpenAI provider against all questions in `vimeo-financial-agent-benchmark.json` (requires `OPENAI_API_KEY` and `DATABASE_URL` with ingested data, and writes `docs/live-eval-results.json`):
+
+```sh
+python -m scripts.live_eval
+```
 
 The separate live smoke makes a billable provider request when enabled:
 

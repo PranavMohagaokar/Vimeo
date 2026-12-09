@@ -206,7 +206,9 @@ def test_browser_submission_to_clickable_report(database):
                 page.on("pageerror", lambda e: errors.append(str(e)))
                 page.goto(f"http://127.0.0.1:{port}")
                 expect(
-                    page.get_by_text("Saved Vimeo example", exact=True)
+                    page.get_by_text(
+                        "Hand-reviewed saved example (not agent output)", exact=True
+                    )
                 ).to_be_visible()
                 page.get_by_role("button", name="Ask a question").click()
                 page.get_by_label("Reviewer question").fill(QUESTION)
@@ -285,7 +287,11 @@ def test_portable_brief_offline():
         )
         page = browser.new_page(offline=True)
         page.goto((ROOT / "Vimeo-finance-brief.html").as_uri())
-        expect(page.get_by_text("Saved Vimeo example", exact=True)).to_be_visible()
+        expect(
+            page.get_by_text(
+                "Hand-reviewed saved example (not agent output)", exact=True
+            )
+        ).to_be_visible()
         page.get_by_role("button", name="+$5.636M", exact=True).click()
         expect(page.get_by_role("link", name="Open filing at f-155")).to_be_visible()
         browser.close()

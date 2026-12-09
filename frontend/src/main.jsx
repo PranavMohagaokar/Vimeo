@@ -456,7 +456,9 @@ function App() {
               <article className="answer">
                 <div className="kicker">
                   <i className="dot" />{" "}
-                  {saved ? "Saved Vimeo example" : "Live analysis"}
+                  {saved
+                    ? "Hand-reviewed saved example (not agent output)"
+                    : "Live analysis"}
                 </div>
                 <div className="asked">{asked}</div>
                 <h2>{claim(report.brief.answer[0])}</h2>
@@ -557,8 +559,8 @@ function App() {
             </label>
             {!meta.live && (
               <p className="muted">
-                Live provider unavailable. The reviewed Vimeo example is ready
-                to explore.
+                Live provider unavailable. The hand-reviewed saved example (not
+                agent output) is ready to explore.
               </p>
             )}
             <div className="actions">
