@@ -11,7 +11,7 @@ Evidence-grounded financial diligence brief and filing-question verifier built o
 
 ## Key finding
 
-Vimeo's FY2024 GAAP operating income rose **+$5.636M** ($13.047M to $18.683M) despite a **−$0.208M** revenue decline ($417.214M to $417.006M). Reported sales & marketing fell **$31.618M**, while G&A rose **$27.410M** and total stock-based compensation (SBC) rose **$20.663M**. Removing SBC allocations shows ex-SBC S&M contributed **+$27.941M** and ex-SBC G&A was **−$0.778M**, while adding back total SBC raises operating income from $25.089M (FY2023) to $51.388M (FY2024). See the [Vimeo FY2024 Form 10-K](https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-128).
+Vimeo's FY2024 GAAP operating income rose **+$5.636M** ($13.047M to $18.683M) despite a **−$0.208M** revenue decline ($417.214M to $417.006M). Reported sales & marketing fell **$31.618M**, while G&A rose **$27.410M** and total stock-based compensation (SBC) rose **$20.663M**. Removing SBC allocations shows ex-SBC S&M contributed **+$27.941M** and ex-SBC G&A was **−$0.778M**, while adding back total SBC raises operating income from $25.089M (FY2023) to $51.388M (FY2024). See the [one-page finance memo](docs/one-page-memo.md) and the [Vimeo FY2024 Form 10-K](https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-128).
 
 ## Screenshot
 
