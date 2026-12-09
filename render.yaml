@@ -16,6 +16,12 @@ services:
         fromDatabase:
           name: vimeo-diligence-postgres
           property: connectionString
+      - key: GROQ_API_KEY
+        sync: false
+      - key: XAI_API_KEY
+        sync: false
+      - key: LLM_PROVIDER
+        sync: false
 databases:
   - name: vimeo-diligence-postgres
     region: frankfurt
