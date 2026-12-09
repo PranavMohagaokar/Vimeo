@@ -1,4 +1,5 @@
 import hashlib
+import ipaddress
 import json
 import logging
 import os
@@ -28,6 +29,55 @@ class Submission(Strict):
 
 def digest(value):
     return hashlib.sha256(value.encode()).hexdigest()
+
+
+_INTERNAL_NETS = (
+    ipaddress.ip_network("10.0.0.0/8"),
+    ipaddress.ip_network("100.64.0.0/10"),
+    ipaddress.ip_network("127.0.0.0/8"),
+    ipaddress.ip_network("169.254.0.0/16"),
+    ipaddress.ip_network("172.16.0.0/12"),
+    ipaddress.ip_network("192.168.0.0/16"),
+    ipaddress.ip_network("::1/128"),
+    ipaddress.ip_network("fc00::/7"),
+    ipaddress.ip_network("fe80::/10"),
+)
+
+
+def _valid_ip(value: str | None):
+    if not value:
+        return None
+    try:
+        return ipaddress.ip_address(value.strip())
+    except ValueError:
+        return None
+
+
+def _is_internal_ip(ip) -> bool:
+    return any(ip in net for net in _INTERNAL_NETS)
+
+
+def client_ip(request: Request) -> str:
+    """Resolve the client address, trusting proxy headers only behind a configured proxy."""
+    fallback = request.client.host if request.client else "local"
+    if not (os.getenv("RENDER") or os.getenv("TRUST_PROXY")):
+        return fallback
+    direct = _valid_ip(request.headers.get("true-client-ip"))
+    if direct is not None:
+        return str(direct)
+    forwarded = request.headers.get("x-forwarded-for")
+    if forwarded:
+        ips = [
+            ip
+            for part in forwarded.split(",")
+            if (ip := _valid_ip(part)) is not None
+        ]
+        for ip in reversed(ips):
+            if not _is_internal_ip(ip):
+                return str(ip)
+        if ips:
+            return str(ips[-1])
+    return fallback
 
 
 def create_app(provider=None):
@@ -111,7 +161,7 @@ def create_app(provider=None):
         if not re.fullmatch(r"[a-zA-Z0-9_-]{43}", token):
             token = secrets.token_urlsafe(32)
         owner = digest(token)
-        client = digest(request.client.host if request.client else "local")
+        client = digest(client_ip(request))
         run_id = uuid4()
         try:
             with db.connect() as conn:

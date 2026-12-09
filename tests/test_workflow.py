@@ -329,3 +329,102 @@ def test_ingest_non_fatal_when_db_unreachable(monkeypatch, caplog):
     monkeypatch.setattr(sys, "argv", ["diligence.ingest", "--non-fatal"])
     ingest.main()
     assert "continuing without database" in caplog.text
+
+
+def test_proxy_rate_limit_isolates_forwarded_clients(monkeypatch):
+    runs = []
+
+    class FakeResult:
+        def __init__(self, row):
+            self._row = row
+
+        def fetchone(self):
+            return self._row
+
+    class FakeConn:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def execute(self, query, params=()):
+            sql = str(query)
+            if "FROM facts" in sql:
+                return FakeResult({"ok": 1})
+            if "COUNT(*) FILTER" in sql.upper():
+                owner, client_hash = params
+                client = sum(
+                    1
+                    for o, c in runs
+                    if o == owner or c == client_hash
+                )
+                return FakeResult({"total": len(runs), "client": client})
+            if "INSERT INTO runs" in sql:
+                runs.append((params[2], params[3]))
+            return FakeResult(None)
+
+    monkeypatch.setattr(db, "connect", lambda: FakeConn())
+    monkeypatch.setenv("DATABASE_URL", "postgresql://fake/db")
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test-unused")
+    monkeypatch.setenv("RENDER", "1")
+
+    with TestClient(create_app()) as client:
+        for _ in range(8):
+            client.cookies.clear()
+            r = client.post(
+                "/analyses",
+                json={"snapshot": HASH, "question": QUESTION},
+                headers={"X-Forwarded-For": "198.51.100.10, 10.0.0.2"},
+            )
+            assert r.status_code == 202
+
+        # Spoofing a leftmost X-Forwarded-For entry must not evade the limit.
+        client.cookies.clear()
+        blocked = client.post(
+            "/analyses",
+            json={"snapshot": HASH, "question": QUESTION},
+            headers={"X-Forwarded-For": "9.9.9.9, 198.51.100.10, 10.0.0.2"},
+        )
+        assert blocked.status_code == 429
+
+        # A different visitor behind the same proxy still gets its own limit.
+        client.cookies.clear()
+        other = client.post(
+            "/analyses",
+            json={"snapshot": HASH, "question": QUESTION},
+            headers={"X-Forwarded-For": "203.0.113.25, 10.0.0.2"},
+        )
+        assert other.status_code == 202
+
+        # True-Client-IP takes precedence over X-Forwarded-For on Render.
+        client.cookies.clear()
+        blocked_true_ip = client.post(
+            "/analyses",
+            json={"snapshot": HASH, "question": QUESTION},
+            headers={
+                "True-Client-IP": "198.51.100.10",
+                "X-Forwarded-For": "203.0.113.99, 10.0.0.2",
+            },
+        )
+        assert blocked_true_ip.status_code == 429
+
+    # Without RENDER/TRUST_PROXY, proxy headers must be ignored so direct callers cannot spoof.
+    runs.clear()
+    monkeypatch.delenv("RENDER", raising=False)
+    with TestClient(create_app()) as client:
+        for i in range(8):
+            client.cookies.clear()
+            r = client.post(
+                "/analyses",
+                json={"snapshot": HASH, "question": QUESTION},
+                headers={"X-Forwarded-For": f"198.51.100.{i + 1}"},
+            )
+            assert r.status_code == 202
+        client.cookies.clear()
+        spoofed = client.post(
+            "/analyses",
+            json={"snapshot": HASH, "question": QUESTION},
+            headers={"X-Forwarded-For": "198.51.100.99", "True-Client-IP": "198.51.100.99"},
+        )
+        assert spoofed.status_code == 429
