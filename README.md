@@ -1,6 +1,8 @@
 # Filing Desk · Vimeo financial due diligence
 
-**Open [the standalone reviewer brief](Vimeo-finance-brief.html) in a browser.** It contains the saved, reviewed Vimeo example, its calculations, source quotes and filing links. It works offline until you follow a link to the SEC. When sharing the application, attach the HTML file or download and open it locally. A repository's source preview may display its code.
+**[Open the Vimeo finance brief on Render](https://vimeo-filing-desk.onrender.com/)**. Click the **+$5.636M** operating income improvement to see its calculation, both years’ inputs, and the original filing.
+
+For offline review, download and open [the standalone reviewer brief](Vimeo-finance-brief.html). It contains the same saved example and evidence. Following a link to the SEC requires an internet connection.
 
 Vimeo's FY2024 operating income rose **$5.636M** on a **$0.208M revenue decline**. Reported sales and marketing expense fell $31.618M. G&A expense rose $27.410M. The operating bridge separates stock-based compensation (SBC) from the four expenses that include it. Click any amount for its signed inputs, formula and filing location. [Vimeo FY2024 Form 10-K, statement of operations](https://www.sec.gov/Archives/edgar/data/1837686/000183768625000024/vmeo-20241231.htm#f-128)
 
@@ -70,7 +72,7 @@ npm run build --prefix frontend
 python -m diligence.export
 ```
 
-The [reviewed Karpathy skill](.agents/skills/karpathy-guidelines/SKILL.md) retains its original attribution and MIT declaration. Its [upstream record](.agents/skills/karpathy-guidelines/UPSTREAM.md) pins commit `2c606141936f1eeef17fa3043a72095b4765b9c2`. This was a new workspace, so the [benchmark](vimeo-financial-agent-benchmark.json) reproduces the one supplied in the application brief.
+The [reviewed Karpathy skill](.agents/skills/karpathy-guidelines/SKILL.md) retains its original attribution and MIT declaration. Its [upstream record](.agents/skills/karpathy-guidelines/UPSTREAM.md) pins commit `2c606141936f1eeef17fa3043a72095b4765b9c2`. The [benchmark](vimeo-financial-agent-benchmark.json) reproduces the one supplied in the application brief.
 
 ## Live workflow
 
@@ -112,4 +114,4 @@ It requires a funded `OPENAI_API_KEY` and `TEST_DATABASE_URL`. The human-reviewe
 
 [render.yaml](render.yaml) specifies one web service and one managed PostgreSQL database in Frankfurt. The blueprint requests free plans. Database connections stay on Render's private network. Build installs Python dependencies and compiles React. Startup rechecks and ingests the pinned snapshot before serving with one worker process. Set `OPENAI_API_KEY` as a server environment secret for live questions.
 
-The deployment requires a connected repository and an authorized Render workspace with available web and database resources. The initial local build had neither a connected Render account nor an upstream repository. No public deployment was created. [Render Blueprint specification](https://render.com/docs/blueprint-spec)
+The public app serves the saved reviewer brief. [Render Blueprint specification](https://render.com/docs/blueprint-spec)
