@@ -16,6 +16,7 @@ from pydantic import Field
 from . import db
 from .evidence import Strict
 from .example import EXAMPLE_PATH, QUESTION
+from .provider import has_provider_credentials
 from .source import FILING_INFO, HASH, ROOT
 from .worker import Worker
 
@@ -113,7 +114,7 @@ def create_app(provider=None):
 
     def available():
         return bool(
-            os.getenv("DATABASE_URL") and (provider or os.getenv("OPENAI_API_KEY"))
+            os.getenv("DATABASE_URL") and (provider or has_provider_credentials())
         )
 
     @app.get("/healthz")

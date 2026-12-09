@@ -1,7 +1,9 @@
-"""Run the benchmark questions against the live agent, PostgreSQL snapshot, and OpenAI provider.
+"""Run the benchmark questions against the live agent, PostgreSQL snapshot, and LLM provider.
 
 Usage:
     OPENAI_API_KEY=... DATABASE_URL=... python -m scripts.live_eval
+    GROQ_API_KEY=...   DATABASE_URL=... python -m scripts.live_eval
+    XAI_API_KEY=...    DATABASE_URL=... python -m scripts.live_eval
 """
 
 import asyncio
@@ -18,7 +20,12 @@ if __name__ == "__main__" and __package__ is None:
 from diligence import db
 from diligence.agent import run_agent
 from diligence.evidence import TOKEN, Insufficient, Ledger
-from diligence.provider import MODEL, PROMPT_VERSION, OpenAIProvider
+from diligence.provider import (
+    PROMPT_VERSION,
+    OpenAIProvider,
+    has_provider_credentials,
+    provider_config,
+)
 from diligence.source import HASH, ROOT
 
 BENCHMARK_PATH = ROOT / "vimeo-financial-agent-benchmark.json"
@@ -147,7 +154,11 @@ async def evaluate_all(snapshot, provider, checks: list[dict]) -> list[dict]:
 
 
 def main(output_path: Path = OUTPUT_PATH):
-    missing = [k for k in ("OPENAI_API_KEY", "DATABASE_URL") if not os.getenv(k)]
+    missing = []
+    if not has_provider_credentials():
+        missing.append("OPENAI_API_KEY (or GROQ_API_KEY / XAI_API_KEY)")
+    if not os.getenv("DATABASE_URL"):
+        missing.append("DATABASE_URL")
     if missing:
         raise SystemExit(
             "Refusing to run live eval: missing required environment variable(s): "
@@ -158,12 +169,14 @@ def main(output_path: Path = OUTPUT_PATH):
     with db.connect() as conn:
         snapshot = db.load(conn, HASH)
 
+    cfg = provider_config()
     provider = OpenAIProvider()
     results = asyncio.run(evaluate_all(snapshot, provider, bench["checks"]))
     payload = {
         "benchmark": bench["title"],
         "snapshot": HASH,
-        "model": MODEL,
+        "provider": cfg["provider"],
+        "model": provider.name,
         "prompt_version": PROMPT_VERSION,
         "ran_at_utc": datetime.now(timezone.utc).isoformat(),
         "results": results,

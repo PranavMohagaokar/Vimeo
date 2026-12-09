@@ -91,14 +91,35 @@ def test_calculation_and_guardrail_checks(check):
     ],
 )
 def test_live_eval_requires_api_key_and_database_url(monkeypatch, tmp_path, present):
-    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
-    monkeypatch.delenv("DATABASE_URL", raising=False)
+    for key in ("OPENAI_API_KEY", "GROQ_API_KEY", "XAI_API_KEY", "LLM_API_KEY", "LLM_PROVIDER", "DATABASE_URL"):
+        monkeypatch.delenv(key, raising=False)
     for k, v in present.items():
         monkeypatch.setenv(k, v)
     out = tmp_path / "live-eval-results.json"
     with pytest.raises(SystemExit, match="Refusing to run live eval"):
         live_eval.main(output_path=out)
     assert not out.exists()
+
+
+def test_provider_config_supports_openai_groq_and_xai(monkeypatch):
+    from diligence.provider import has_provider_credentials, provider_config
+
+    for key in ("OPENAI_API_KEY", "GROQ_API_KEY", "XAI_API_KEY", "LLM_API_KEY", "LLM_PROVIDER", "LLM_MODEL"):
+        monkeypatch.delenv(key, raising=False)
+    assert not has_provider_credentials()
+
+    monkeypatch.setenv("GROQ_API_KEY", "gsk-test")
+    cfg = provider_config()
+    assert cfg["provider"] == "groq"
+    assert cfg["model"] == "openai/gpt-oss-120b"
+    assert has_provider_credentials()
+
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+    monkeypatch.setenv("LLM_PROVIDER", "xai")
+    monkeypatch.setenv("XAI_API_KEY", "xai-test")
+    cfg_xai = provider_config()
+    assert cfg_xai["provider"] == "xai"
+    assert cfg_xai["api_key"] == "xai-test"
 
 
 def test_live_eval_scoring():

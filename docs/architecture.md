@@ -31,7 +31,8 @@ uvicorn diligence.api:app --host 127.0.0.1 --port 8000 --workers 1
 | Variable | Purpose |
 |---|---|
 | `DATABASE_URL` | PostgreSQL DSN for ingestion, approved evidence, queued runs, and verified reports |
-| `OPENAI_API_KEY` | Server-side live provider credential. With no key, the saved brief remains available |
+| `OPENAI_API_KEY` / `GROQ_API_KEY` / `XAI_API_KEY` | Server-side live provider credential (`openai`, `groq`, or `xai`). With no key, the saved brief remains available |
+| `LLM_PROVIDER`, `LLM_MODEL` | Optional overrides (`openai`, `groq`, or `xai`; defaults: `gpt-4.1-mini-2025-04-14`, `openai/gpt-oss-120b`, `grok-3-mini`) |
 | `SEC_USER_AGENT` | Descriptive project name and genuine contact email, used only by `--fetch` |
 | `TEST_DATABASE_URL` | Test connection with permission to create schemas. Each integration test creates and drops its own random schema |
 | `TRUST_PROXY` | Set to `1` when behind a reverse proxy (outside Render, where `RENDER` is set automatically) to read `True-Client-IP` / `X-Forwarded-For` |
@@ -74,7 +75,7 @@ One FastAPI process serves the built React app and API, and one background threa
 
 Worker claims use `FOR UPDATE SKIP LOCKED` with a 100-second lease, one retry, and a fenced attempt number. New runs are rate-limited to 8 per reviewer cookie or client IP and 40 globally per 10 minutes. Behind Render's proxy (`--proxy-headers --forwarded-allow-ips='*'`), `client_ip` resolves `True-Client-IP` or the rightmost non-internal `X-Forwarded-For` address so visitors do not share one proxy IP bucket.
 
-The [provider adapter](../diligence/provider.py) calls OpenAI (`gpt-4.1-mini-2025-04-14`) with three read-only tools (`get_financial_facts`, `search_filing`, `calculate_metric`). Runs are capped at 18 tool calls, 10 turns, 80 seconds, 2,200 output tokens per turn, and a 96,000-token budget. The [verifier](../diligence/evidence.py) rejects any unverified numeric prose or misquoted excerpt before publication.
+The [provider adapter](../diligence/provider.py) sends OpenAI-compatible chat-completion requests (OpenAI `gpt-4.1-mini-2025-04-14`, Groq `openai/gpt-oss-120b`, or xAI `grok-3-mini`) with three read-only tools (`get_financial_facts`, `search_filing`, `calculate_metric`). Runs are capped at 18 tool calls, 10 turns, 80 seconds, 2,200 output tokens per turn, and a 96,000-token budget. The [verifier](../diligence/evidence.py) rejects any unverified numeric prose or misquoted excerpt before publication.
 
 ## Verification and live evaluation
 

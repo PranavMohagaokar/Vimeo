@@ -21,7 +21,7 @@ Vimeo's FY2024 GAAP operating income rose **+$5.636M** ($13.047M to $18.683M) de
 
 1. **Deterministic ingestion & tie-out ([source.py](diligence/source.py), [finance.py](diligence/finance.py)):** Parses the bundled inline-XBRL filing (`data/vmeo-20241231.htm`) and reconciles net income, cash, SBC allocations, expenses, and revenue subtotals before publication.
 2. **Constrained agent & verifier ([agent.py](diligence/agent.py), [evidence.py](diligence/evidence.py)):** Exposes three read-only tools (`get_financial_facts`, `search_filing`, `calculate_metric`). Every number in prose must reference a server-computed `{{calc:ID}}` and every claim must cite an exact retrieved excerpt; out-of-period questions are rejected before calling the model.
-3. **Resilient API & React UI ([api.py](diligence/api.py), [frontend](frontend/src/main.jsx)):** Serves the saved brief and `/example` even when PostgreSQL is unset or unreachable (`/filings` reports `live: false`, `/healthz` needs no DB). When `DATABASE_URL` and `OPENAI_API_KEY` are configured, a background worker runs queued live questions with proxy-aware per-client rate limiting.
+3. **Resilient API & React UI ([api.py](diligence/api.py), [frontend](frontend/src/main.jsx)):** Serves the saved brief and `/example` even when PostgreSQL is unset or unreachable (`/filings` reports `live: false`, `/healthz` needs no DB). When `DATABASE_URL` and a provider API key (`OPENAI_API_KEY`, `GROQ_API_KEY`, or `XAI_API_KEY`) are configured, a background worker runs queued live questions with proxy-aware per-client rate limiting.
 
 Deep technical detail, schema, environment variables, and the two-minute reviewer route are in [docs/architecture.md](docs/architecture.md) and [docs/learning-guide.md](docs/learning-guide.md).
 
@@ -47,7 +47,7 @@ Run unit, **calculation and guardrail tests** (`tests/test_benchmark.py` checks 
 python -m pytest -q
 ```
 
-Run the real agent and OpenAI provider against all questions in `vimeo-financial-agent-benchmark.json` (requires `OPENAI_API_KEY` and ingested PostgreSQL `DATABASE_URL`; writes `docs/live-eval-results.json`):
+Run the real agent and configured LLM provider against all questions in `vimeo-financial-agent-benchmark.json` (requires `DATABASE_URL` and `OPENAI_API_KEY`, `GROQ_API_KEY`, or `XAI_API_KEY`; writes `docs/live-eval-results.json`):
 
 ```sh
 python -m scripts.live_eval

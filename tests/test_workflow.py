@@ -12,6 +12,7 @@ from fastapi.testclient import TestClient
 from diligence import db, worker
 from diligence.api import create_app
 from diligence.example import QUESTION
+from diligence.provider import has_provider_credentials
 from diligence.source import HASH
 
 
@@ -240,7 +241,7 @@ def test_browser_submission_to_clickable_report(database):
 
 
 @pytest.mark.skipif(
-    os.getenv("LIVE_SMOKE") != "1" or not os.getenv("OPENAI_API_KEY"),
+    os.getenv("LIVE_SMOKE") != "1" or not has_provider_credentials(),
     reason="Live smoke needs LIVE_SMOKE=1 and a funded server-side provider key",
 )
 def test_live_provider(database):
