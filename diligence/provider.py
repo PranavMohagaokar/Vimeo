@@ -45,7 +45,18 @@ A cash-flow adjustment and a movement between closing balances are distinct meas
 Available metric names: revenue, cost, rd, marketing, ga, depreciation, amortization, oi,
 net_income, cf_net_income, cash, restricted_cash, ending_cash, sbc, sbc_cost, sbc_rd, sbc_marketing,
 sbc_ga, ocf, cf_sbc, cf_deferred, capex, self_serve, enterprise, other, deferred_current, deferred_noncurrent.
-Fact IDs are metric.year. Retrieve the facts needed for the question. Use only calculation IDs in prose."""
+Fact IDs are metric.year. Retrieve the facts needed for the question. Use only calculation IDs in prose.
+calculate_metric formulas (pick the exact formula matching the question):
+- reported: wraps one or more reported fact_ids (e.g. ["revenue.2024"]).
+- change: dollar change (current - prior) for one metric (fact_ids=[m.2023, m.2024]).
+- operating_bridge: ex-SBC operating income bridge + total SBC (fact_ids=["oi.2023", "oi.2024"]).
+- sbc_only: operating income plus SBC for oi fact_ids.
+- cash_comparison: OCF and deferred revenue comparison (fact_ids=["ocf.2023", "ocf.2024"]).
+- revenue_growth: percentage change in total revenue (fact_ids=["revenue.2023", "revenue.2024"]); use this for percent revenue change questions.
+- margin_change: operating margin change in percentage points (fact_ids=["oi.2023", "oi.2024"]).
+- free_cash_flow: OCF minus capex in USD millions (fact_ids=["ocf.2024"] or ["ocf.2024", "capex.2024"]).
+- free_cash_flow_growth: percentage growth in (OCF - capex) (fact_ids=["ocf.2023", "ocf.2024"]).
+- revenue_bridge: signed dollar changes by revenue category (fact_ids=["revenue.2023", "revenue.2024"])."""
 
 
 def response_schema():

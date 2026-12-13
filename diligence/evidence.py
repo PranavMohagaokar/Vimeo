@@ -30,7 +30,9 @@ class Search(Strict):
 
 
 class Calculation(Strict):
-    metric: Literal[*FORMULAS]
+    metric: Literal[*FORMULAS] = Field(
+        description="Formula name from enum: reported, change, operating_bridge, sbc_only, cash_comparison, revenue_growth, margin_change, free_cash_flow, free_cash_flow_growth, or revenue_bridge."
+    )
     fact_ids: list[str] = Field(min_length=1, max_length=54)
 
 

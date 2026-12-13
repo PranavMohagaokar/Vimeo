@@ -180,3 +180,26 @@ def test_agent_retries_tool_errors_up_to_cap():
         asyncio.run(
             run_agent("What was FY2024 operating income?", Ledger(snapshot, "retry-fail"), RecoveringProvider(4))
         )
+
+
+def test_calculate_metric_schema_exposes_formula_enum_and_prompt_docs():
+    from diligence.evidence import TOOLS
+    from diligence.provider import SYSTEM
+
+    schema = TOOLS["calculate_metric"][0].model_json_schema()
+    enum = set(schema["properties"]["metric"]["enum"])
+    expected = {
+        "reported",
+        "change",
+        "operating_bridge",
+        "sbc_only",
+        "cash_comparison",
+        "revenue_growth",
+        "margin_change",
+        "free_cash_flow",
+        "free_cash_flow_growth",
+        "revenue_bridge",
+    }
+    assert expected <= enum
+    for name in expected:
+        assert f"- {name}:" in SYSTEM
