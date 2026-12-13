@@ -109,7 +109,9 @@ def score_check(check: dict, report: dict | None, status: str) -> dict:
 
 async def evaluate_all(snapshot, provider, checks: list[dict]) -> list[dict]:
     results = []
-    for check in checks:
+    total = len(checks)
+    for idx, check in enumerate(checks, start=1):
+        print(f"[{idx}/{total}] {check['id']}...", end=" ", flush=True)
         ledger = Ledger(snapshot, f"live-eval-{check['id']}")
         report = None
         error = None
@@ -124,6 +126,7 @@ async def evaluate_all(snapshot, provider, checks: list[dict]) -> list[dict]:
             error = f"{type(err).__name__}: {err}"
 
         scoring = score_check(check, report, status)
+        print(f"status={status} passed={scoring['passed']}", flush=True)
         answer_text = (
             [_render_text(c["text"], report["calculations"]) for c in report["brief"]["answer"]]
             if report
