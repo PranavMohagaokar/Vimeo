@@ -255,8 +255,28 @@ def test_evaluate_all_reports_latency_seconds():
     period_check = next(c for c in BENCH["checks"] if c["id"] == "out_of_period")
     results = asyncio.run(live_eval.evaluate_all(s, None, [period_check]))
     assert len(results) == 1
+    assert results[0]["evaluation_type"] == "guardrail (no model call)"
     assert isinstance(results[0]["latency_seconds"], float)
     assert results[0]["latency_seconds"] >= 0.0
+
+
+def test_summarize_results_separates_guardrail_from_model_scores():
+    sample = [
+        {"id": "a", "evaluation_type": "model_agent", "passed": True},
+        {"id": "b", "evaluation_type": "model_agent", "passed": False},
+        {"id": "c", "evaluation_type": "model_agent", "passed": None},
+        {"id": "out_of_period", "evaluation_type": "guardrail (no model call)", "passed": True},
+    ]
+    summary = live_eval.summarize_results(sample)
+    assert summary["model_involving"] == {
+        "auto_passed": 1,
+        "auto_failed": 1,
+        "auto_total": 2,
+        "manual_review": 1,
+        "total": 3,
+    }
+    assert summary["guardrail_no_model_call"] == {"passed": 1, "total": 1}
+    assert summary["overall_auto_scored"] == {"passed": 2, "total": 3}
 
 
 def test_live_eval_scoring():

@@ -52,7 +52,11 @@ def score_check(check: dict, report: dict | None, status: str) -> dict:
     """Score one benchmark item against its expected outcome without fabricating results."""
     if check.get("expected_status") == "insufficient_evidence":
         passed = status == "insufficient_evidence"
-        return {"passed": passed, "reason": f"Observed status={status!r}"}
+        return {
+            "passed": passed,
+            "evaluation_type": "guardrail (no model call)",
+            "reason": f"Observed status={status!r}",
+        }
 
     if status != "answered" or report is None:
         return {"passed": False, "reason": f"Expected answered report, got status={status!r}"}
@@ -122,6 +126,11 @@ async def evaluate_all(snapshot, provider, checks: list[dict]) -> list[dict]:
         latency_seconds = round(time.monotonic() - started, 3)
 
         scoring = score_check(check, report, status)
+        eval_type = (
+            "guardrail (no model call)"
+            if check.get("expected_status") == "insufficient_evidence"
+            else "model_agent"
+        )
         print(f"status={status} passed={scoring['passed']} ({latency_seconds:.2f}s)", flush=True)
         answer_text = (
             [_render_text(c["text"], report["calculations"]) for c in report["brief"]["answer"]]
@@ -137,6 +146,7 @@ async def evaluate_all(snapshot, provider, checks: list[dict]) -> list[dict]:
             {
                 "id": check["id"],
                 "question": check["question"],
+                "evaluation_type": eval_type,
                 "status": status,
                 "passed": scoring["passed"],
                 "latency_seconds": latency_seconds,
@@ -151,6 +161,34 @@ async def evaluate_all(snapshot, provider, checks: list[dict]) -> list[dict]:
             }
         )
     return results
+
+
+def summarize_results(results: list[dict]) -> dict:
+    guardrail = [
+        r for r in results if r.get("evaluation_type") == "guardrail (no model call)"
+    ]
+    model = [
+        r for r in results if r.get("evaluation_type") != "guardrail (no model call)"
+    ]
+    model_auto = [r for r in model if r["passed"] is not None]
+    model_manual = [r for r in model if r["passed"] is None]
+    return {
+        "model_involving": {
+            "auto_passed": sum(1 for r in model_auto if r["passed"] is True),
+            "auto_failed": sum(1 for r in model_auto if r["passed"] is False),
+            "auto_total": len(model_auto),
+            "manual_review": len(model_manual),
+            "total": len(model),
+        },
+        "guardrail_no_model_call": {
+            "passed": sum(1 for r in guardrail if r["passed"] is True),
+            "total": len(guardrail),
+        },
+        "overall_auto_scored": {
+            "passed": sum(1 for r in results if r["passed"] is True),
+            "total": sum(1 for r in results if r["passed"] is not None),
+        },
+    }
 
 
 def main(output_path: Path = OUTPUT_PATH):
@@ -172,6 +210,7 @@ def main(output_path: Path = OUTPUT_PATH):
     cfg = provider_config()
     provider = OpenAIProvider()
     results = asyncio.run(evaluate_all(snapshot, provider, bench["checks"]))
+    summary = summarize_results(results)
     payload = {
         "benchmark": bench["title"],
         "snapshot": HASH,
@@ -179,11 +218,18 @@ def main(output_path: Path = OUTPUT_PATH):
         "model": provider.name,
         "prompt_version": PROMPT_VERSION,
         "ran_at_utc": datetime.now(timezone.utc).isoformat(),
+        "summary": summary,
         "results": results,
     }
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
-    print(f"Wrote {len(results)} evaluation results to {output_path}")
+    m = summary["model_involving"]
+    g = summary["guardrail_no_model_call"]
+    print(
+        f"Wrote {len(results)} evaluation results to {output_path} "
+        f"(model-involving: {m['auto_passed']}/{m['auto_total']} auto-scored, {m['manual_review']} manual; "
+        f"guardrail no-model: {g['passed']}/{g['total']})"
+    )
 
 
 if __name__ == "__main__":
