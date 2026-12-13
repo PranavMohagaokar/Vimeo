@@ -82,8 +82,10 @@ def test_scoped_ids_and_management_questions(case):
     ],
 )
 def test_tool_validation(case, name, args):
-    with pytest.raises(Insufficient):
+    with pytest.raises(Insufficient) as exc:
         case[0].call(name, args)
+    msg = str(exc.value)
+    assert "Valid formulas:" in msg and "Expected fact_ids" in msg
 
 
 def test_agent_retries_tool_errors_up_to_cap():

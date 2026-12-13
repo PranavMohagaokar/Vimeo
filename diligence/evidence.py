@@ -6,7 +6,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from .finance import FORMULAS, calculate, pair, tie_out
+from .finance import FORMULAS, FORMULA_GUIDE, calculate, pair, tie_out
 from .source import PARAGRAPHS, ROWS
 
 
@@ -108,7 +108,9 @@ class Ledger:
         if len(self.transcript) >= 18:
             raise Insufficient("Tool-call limit reached")
         if name not in TOOLS:
-            raise Insufficient("Unknown tool")
+            msg = f"Unknown tool {name!r}. Valid tools: {', '.join(TOOLS)}. {FORMULA_GUIDE}"
+            self.transcript.append({"tool": name, "args": args, "error": msg})
+            raise Insufficient(msg)
         entry = {"tool": name, "args": args}
         self.transcript.append(entry)
         try:
@@ -163,8 +165,11 @@ class Ledger:
             else:
                 out = self.compute(q.metric, q.fact_ids)
         except (ValueError, KeyError) as err:
-            entry["error"] = str(err)[:300]
-            raise Insufficient("Invalid tool arguments") from err
+            text = str(err)
+            if FORMULA_GUIDE not in text:
+                text = f"{text}. {FORMULA_GUIDE}"
+            entry["error"] = text[:900]
+            raise Insufficient(entry["error"]) from err
         entry["result"] = out
         return out
 

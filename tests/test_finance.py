@@ -97,3 +97,19 @@ def test_deferred_and_cash_flow(snapshot):
             "cf_deferred.2024",
         )
     ] == ["169.826", "162.435", "-7.391", "4.128", "-5.338"]
+
+
+def test_free_cash_flow_accepts_ocf_or_ocf_plus_capex(snapshot):
+    from diligence.finance import calculate
+
+    ocf_only = calculate(snapshot.facts, "free_cash_flow", ["ocf.2024"])
+    ocf_plus_capex = calculate(
+        snapshot.facts, "free_cash_flow", ["ocf.2024", "capex.2024"]
+    )
+    assert ocf_only == ocf_plus_capex
+    assert len(ocf_only) == 1
+    assert ocf_only[0]["value"] == "56.639"
+    assert ocf_only[0]["inputs"] == ["ocf.2024", "capex.2024"]
+
+    with pytest.raises(ValueError, match="Valid formulas:"):
+        calculate(snapshot.facts, "free_cash_flow", ["capex.2024"])

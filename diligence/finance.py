@@ -59,6 +59,18 @@ FORMULAS = (
     "free_cash_flow_growth",
     "revenue_bridge",
 )
+FORMULA_GUIDE = (
+    "Valid formulas: "
+    + ", ".join(FORMULAS)
+    + ". Expected fact_ids (metric.year): "
+    + "reported=any valid IDs; "
+    + "change=[metric.2023, metric.2024]; "
+    + "operating_bridge/margin_change=[oi.2023, oi.2024]; "
+    + "sbc_only=oi IDs; "
+    + "free_cash_flow=ocf IDs or ocf+capex IDs; "
+    + "cash_comparison/free_cash_flow_growth=[ocf.2023, ocf.2024]; "
+    + "revenue_bridge/revenue_growth=[revenue.2023, revenue.2024]."
+)
 
 
 def pair(metric):
@@ -68,7 +80,7 @@ def pair(metric):
 def calculate(facts, metric, fact_ids):
     """Expand named formulas from validated anchors, in this filing only."""
     if metric not in FORMULAS or not fact_ids or any(i not in facts for i in fact_ids):
-        raise ValueError("Unknown metric or fact ID")
+        raise ValueError(f"Unknown metric or fact ID. {FORMULA_GUIDE}")
     rows = []
 
     def val(fid):
@@ -111,22 +123,37 @@ def calculate(facts, metric, fact_ids):
     if metric == "reported":
         reported(fact_ids)
         return rows
-    if metric in ("sbc_only", "free_cash_flow"):
-        primary, other = ("oi", "sbc") if metric == "sbc_only" else ("ocf", "capex")
-        for i in fact_ids:
-            if facts[i]["metric"] != primary:
-                raise ValueError(f"{metric} requires {primary} anchor IDs")
+    if metric == "free_cash_flow":
+        ocf_ids = [i for i in fact_ids if facts[i]["metric"] == "ocf"]
+        other_ids = [i for i in fact_ids if facts[i]["metric"] != "ocf"]
+        if not ocf_ids or any(facts[i]["metric"] != "capex" for i in other_ids):
+            raise ValueError(
+                f"free_cash_flow requires ocf IDs or ocf plus capex IDs. {FORMULA_GUIDE}"
+            )
+        ocf_years = {facts[i]["year"] for i in ocf_ids}
+        if any(facts[i]["year"] not in ocf_years for i in other_ids):
+            raise ValueError(
+                f"free_cash_flow capex IDs must match supplied ocf years. {FORMULA_GUIDE}"
+            )
+        seen_years = set()
+        for i in ocf_ids:
             year = facts[i]["year"]
-            j = f"{other}.{year}"
-            if metric == "sbc_only":
-                linear(f"sbc_only.{year}", "Operating income plus SBC", [i, j])
-            else:
-                linear(
-                    f"fcf.{year}",
-                    "Operating cash flow less capital expenditure",
-                    [i],
-                    [j],
-                )
+            if year in seen_years:
+                continue
+            seen_years.add(year)
+            linear(
+                f"fcf.{year}",
+                "Operating cash flow less capital expenditure",
+                [i],
+                [f"capex.{year}"],
+            )
+        return rows
+    if metric == "sbc_only":
+        for i in fact_ids:
+            if facts[i]["metric"] != "oi":
+                raise ValueError(f"sbc_only requires oi anchor IDs. {FORMULA_GUIDE}")
+            year = facts[i]["year"]
+            linear(f"sbc_only.{year}", "Operating income plus SBC", [i, f"sbc.{year}"])
         return rows
     anchor = {
         "operating_bridge": "oi",
@@ -138,7 +165,7 @@ def calculate(facts, metric, fact_ids):
     }
     k = facts[fact_ids[0]]["metric"] if metric == "change" else anchor[metric]
     if fact_ids != pair(k):
-        raise ValueError(f"{metric} requires the ordered pair {pair(k)}")
+        raise ValueError(f"{metric} requires the ordered pair {pair(k)}. {FORMULA_GUIDE}")
     if metric == "change":
         change(f"change.{k}", f"Change in {facts[fact_ids[0]]['label']}", k)
     elif metric == "operating_bridge":
