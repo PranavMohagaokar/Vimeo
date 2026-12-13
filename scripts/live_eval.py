@@ -10,6 +10,7 @@ import asyncio
 import json
 import os
 import sys
+import time
 from datetime import datetime, timezone
 from decimal import Decimal
 from pathlib import Path
@@ -108,6 +109,7 @@ async def evaluate_all(snapshot, provider, checks: list[dict]) -> list[dict]:
         ledger = Ledger(snapshot, f"live-eval-{check['id']}")
         report = None
         error = None
+        started = time.monotonic()
         try:
             report = await run_agent(check["question"], ledger, provider)
             status = report["brief"]["status"]
@@ -117,9 +119,10 @@ async def evaluate_all(snapshot, provider, checks: list[dict]) -> list[dict]:
         except Exception as err:
             status = "failed"
             error = f"{type(err).__name__}: {err}"
+        latency_seconds = round(time.monotonic() - started, 3)
 
         scoring = score_check(check, report, status)
-        print(f"status={status} passed={scoring['passed']}", flush=True)
+        print(f"status={status} passed={scoring['passed']} ({latency_seconds:.2f}s)", flush=True)
         answer_text = (
             [_render_text(c["text"], report["calculations"]) for c in report["brief"]["answer"]]
             if report
@@ -136,6 +139,7 @@ async def evaluate_all(snapshot, provider, checks: list[dict]) -> list[dict]:
                 "question": check["question"],
                 "status": status,
                 "passed": scoring["passed"],
+                "latency_seconds": latency_seconds,
                 "scoring": scoring,
                 "answer": answer_text,
                 "drivers": drivers_text,

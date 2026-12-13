@@ -250,6 +250,15 @@ def test_openai_provider_keeps_tools_and_json_schema_together(monkeypatch):
     assert "reasoning_effort" not in sent[0]
 
 
+def test_evaluate_all_reports_latency_seconds():
+    s = parse_filing(FILING.read_bytes())
+    period_check = next(c for c in BENCH["checks"] if c["id"] == "out_of_period")
+    results = asyncio.run(live_eval.evaluate_all(s, None, [period_check]))
+    assert len(results) == 1
+    assert isinstance(results[0]["latency_seconds"], float)
+    assert results[0]["latency_seconds"] >= 0.0
+
+
 def test_live_eval_scoring():
     s = parse_filing(FILING.read_bytes())
     ledger = Ledger(s, "score-test")

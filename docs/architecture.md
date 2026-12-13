@@ -75,7 +75,7 @@ One FastAPI process serves the built React app and API, and one background threa
 
 Worker claims use `FOR UPDATE SKIP LOCKED` with a 100-second lease, one retry, and a fenced attempt number. New runs are rate-limited to 8 per reviewer cookie or client IP and 40 globally per 10 minutes. Behind Render's proxy (`--proxy-headers --forwarded-allow-ips='*'`), `client_ip` resolves `True-Client-IP` or the rightmost non-internal `X-Forwarded-For` address so visitors do not share one proxy IP bucket.
 
-The [provider adapter](../diligence/provider.py) sends OpenAI-compatible chat-completion requests (OpenAI `gpt-4.1-mini-2025-04-14`, Groq `openai/gpt-oss-120b`, or xAI `grok-3-mini`) with three read-only tools (`get_financial_facts`, `search_filing`, `calculate_metric`). Runs are capped at 18 tool calls, 10 turns, 80 seconds, 2,200 output tokens per turn, and a 96,000-token budget. The [verifier](../diligence/evidence.py) rejects any unverified numeric prose or misquoted excerpt before publication.
+The [provider adapter](../diligence/provider.py) sends OpenAI-compatible chat-completion requests (OpenAI `gpt-4.1-mini-2025-04-14`, Groq `openai/gpt-oss-120b`, or xAI `grok-3-mini`) with three read-only tools (`get_financial_facts`, `search_filing`, `calculate_metric`). Runs are capped at 18 tool calls, 10 turns, 120 seconds, 2,200 output tokens per turn, and a 96,000-token budget. The [verifier](../diligence/evidence.py) rejects any unverified numeric prose or misquoted excerpt before publication.
 
 ## Verification and live evaluation
 

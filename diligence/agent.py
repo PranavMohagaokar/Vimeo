@@ -42,7 +42,7 @@ async def run_agent(question, ledger: Ledger, provider, record=lambda transcript
     ]
     spent = 0
     tool_errors = 0
-    async with asyncio.timeout(80):
+    async with asyncio.timeout(120):
         for _ in range(10):
             limit = min(2200, 96000 - spent - wire_upper_bound(messages))
             if limit < 128:
