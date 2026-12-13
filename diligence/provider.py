@@ -92,11 +92,60 @@ def has_provider_credentials() -> bool:
         return False
 
 
+def _response_format():
+    return {
+        "type": "json_schema",
+        "json_schema": {
+            "name": "financial_brief",
+            "strict": True,
+            "schema": response_schema(),
+        },
+    }
+
+
+def _is_valid_draft_json(content: str | None) -> bool:
+    if not content:
+        return False
+    try:
+        Draft.model_validate_json(content)
+        return True
+    except Exception:
+        return False
+
+
 class OpenAIProvider:
     def __init__(self):
         cfg = provider_config()
         self.name = cfg["model"]
         self._cfg = cfg
+
+    async def _post(self, client, cfg, data):
+        for attempt in range(3):
+            response = await client.post(
+                cfg["url"],
+                headers={"Authorization": "Bearer " + cfg["api_key"]},
+                json=data,
+            )
+            if (
+                response.status_code == 429
+                and attempt < 2
+                and "insufficient_quota" not in response.text
+            ):
+                retry_after = response.headers.get("retry-after", "5")
+                try:
+                    delay = min(max(float(retry_after), 1.0), 20.0)
+                except ValueError:
+                    delay = 5.0
+                await asyncio.sleep(delay)
+                continue
+            if response.is_error:
+                detail = response.text.strip()[:400]
+                raise httpx.HTTPStatusError(
+                    f"{response.status_code} from {cfg['provider']} ({cfg['model']}): {detail}",
+                    request=response.request,
+                    response=response,
+                )
+            return response.json()
 
     async def turn(self, messages, output_limit):
         cfg = provider_config()
@@ -120,47 +169,47 @@ class OpenAIProvider:
             "tools": tools,
             "temperature": 0,
             "max_completion_tokens": output_limit,
-            "response_format": {
-                "type": "json_schema",
-                "json_schema": {
-                    "name": "financial_brief",
-                    "strict": True,
-                    "schema": response_schema(),
-                },
-            },
         }
+        # Groq rejects combining tools with response_format; defer json_schema to a tool-free finalization call.
+        if cfg["provider"] != "groq":
+            data["response_format"] = _response_format()
+
         async with httpx.AsyncClient(timeout=28.0) as client:
-            for attempt in range(3):
-                response = await client.post(
-                    cfg["url"],
-                    headers={"Authorization": "Bearer " + cfg["api_key"]},
-                    json=data,
+            body = await self._post(client, cfg, data)
+            tokens = body.get("usage", {}).get("total_tokens", 0)
+            msg = body["choices"][0]["message"]
+            if (
+                cfg["provider"] == "groq"
+                and not (msg.get("tool_calls") or [])
+                and not _is_valid_draft_json(msg.get("content"))
+            ):
+                format_messages = [
+                    *messages,
+                    {"role": "assistant", "content": msg.get("content") or ""},
+                    {
+                        "role": "user",
+                        "content": (
+                            "Convert your analysis above into the financial_brief JSON schema. "
+                            "Use only {{calc:ID}} tokens and retrieved excerpt_id/quote values from the tool results; "
+                            "write no raw numbers or years in prose."
+                        ),
+                    },
+                ]
+                body = await self._post(
+                    client,
+                    cfg,
+                    {
+                        "model": cfg["model"],
+                        "messages": format_messages,
+                        "temperature": 0,
+                        "max_completion_tokens": output_limit,
+                        "response_format": _response_format(),
+                    },
                 )
-                if (
-                    response.status_code == 429
-                    and attempt < 2
-                    and "insufficient_quota" not in response.text
-                ):
-                    retry_after = response.headers.get("retry-after", "5")
-                    try:
-                        delay = min(max(float(retry_after), 1.0), 20.0)
-                    except ValueError:
-                        delay = 5.0
-                    await asyncio.sleep(delay)
-                    continue
-                if response.is_error:
-                    detail = response.text.strip()[:400]
-                    raise httpx.HTTPStatusError(
-                        f"{response.status_code} from {cfg['provider']} ({cfg['model']}): {detail}",
-                        request=response.request,
-                        response=response,
-                    )
-                break
-        body = response.json()
-        msg = body["choices"][0]["message"]
-        return {k: msg[k] for k in ("role", "content", "tool_calls") if k in msg}, body.get(
-            "usage", {}
-        ).get("total_tokens", 0)
+                tokens += body.get("usage", {}).get("total_tokens", 0)
+                msg = body["choices"][0]["message"]
+
+        return {k: msg[k] for k in ("role", "content", "tool_calls") if k in msg}, tokens
 
 
 def wire_upper_bound(messages):

@@ -122,6 +122,60 @@ def test_provider_config_supports_openai_groq_and_xai(monkeypatch):
     assert cfg_xai["api_key"] == "xai-test"
 
 
+def test_groq_provider_separates_tools_and_json_schema(monkeypatch):
+    import httpx
+    from diligence.provider import OpenAIProvider
+
+    for key in ("OPENAI_API_KEY", "GROQ_API_KEY", "XAI_API_KEY", "LLM_PROVIDER"):
+        monkeypatch.delenv(key, raising=False)
+    monkeypatch.setenv("GROQ_API_KEY", "gsk-test")
+
+    sent = []
+    valid_draft = json.dumps(
+        {
+            "status": "answered",
+            "answer": [],
+            "drivers": [],
+            "questions_for_management": [],
+        }
+    )
+
+    class FakeClient:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            return False
+
+        async def post(self, url, headers, json):
+            sent.append(json)
+            req = httpx.Request("POST", url)
+            if len(sent) == 1:
+                body = {
+                    "choices": [{"message": {"role": "assistant", "content": "Draft prose"}}],
+                    "usage": {"total_tokens": 50},
+                }
+            else:
+                body = {
+                    "choices": [{"message": {"role": "assistant", "content": valid_draft}}],
+                    "usage": {"total_tokens": 40},
+                }
+            return httpx.Response(200, request=req, json=body)
+
+    monkeypatch.setattr(httpx, "AsyncClient", FakeClient)
+    msg, tokens = asyncio.run(
+        OpenAIProvider().turn([{"role": "user", "content": "hi"}], 500)
+    )
+    assert len(sent) == 2
+    assert "tools" in sent[0] and "response_format" not in sent[0]
+    assert "response_format" in sent[1] and "tools" not in sent[1]
+    assert msg["content"] == valid_draft
+    assert tokens == 90
+
+
 def test_live_eval_scoring():
     s = parse_filing(FILING.read_bytes())
     ledger = Ledger(s, "score-test")
