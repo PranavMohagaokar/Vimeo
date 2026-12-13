@@ -272,3 +272,43 @@ def test_agent_attaches_statement_row_excerpts_when_search_skipped():
         asyncio.run(
             run_agent("What was FY2024 revenue?", Ledger(snapshot, "bad-quote"), BadQuoteProvider())
         )
+
+
+def test_render_prose_and_verify_strip_duplicate_units():
+    from diligence.evidence import render_prose
+
+    snapshot = parse_filing(FILING.read_bytes())
+    ledger = Ledger(snapshot, "format-test")
+    margin = ledger.call("calculate_metric", {"metric": "margin_change", "fact_ids": ["oi.2023", "oi.2024"]})[0]
+    rev_g = ledger.call("calculate_metric", {"metric": "revenue_growth", "fact_ids": ["revenue.2023", "revenue.2024"]})[0]
+    src = ledger.call("search_filing", {"section": "Statement of operations", "query": "oi"})[0]
+
+    draft = {
+        "status": "answered",
+        "answer": [
+            {
+                "text": f"Operating margin increased by {{{{calc:{margin['id']}}}}} percentage points.",
+                "evidence": [{"excerpt_id": src["id"], "quote": src["text"]}],
+            },
+            {
+                "text": f"Revenue changed by {{{{calc:{rev_g['id']}}}}}%.",
+                "evidence": [{"excerpt_id": src["id"], "quote": src["text"]}],
+            },
+        ],
+        "drivers": [],
+        "questions_for_management": [
+            f"Can the {{{{calc:{margin['id']}}}}} pp gain recur?"
+        ],
+    }
+    verified = verify(draft, ledger)
+    assert verified["answer"][0]["text"] == f"Operating margin increased by {{{{calc:{margin['id']}}}}}."
+    assert verified["answer"][1]["text"] == f"Revenue changed by {{{{calc:{rev_g['id']}}}}}."
+    assert verified["questions_for_management"][0] == f"Can the {{{{calc:{margin['id']}}}}} gain recur?"
+    assert (
+        render_prose(verified["answer"][0]["text"], ledger.calcs)
+        == "Operating margin increased by 1.35 percentage points."
+    )
+    assert (
+        render_prose(verified["answer"][1]["text"], ledger.calcs)
+        == "Revenue changed by -0.05%."
+    )

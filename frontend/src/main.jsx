@@ -18,7 +18,9 @@ const money = (row, signed = false, currency = true) => {
       (currency ? "M" : "")
     );
   return (
-    sign + Math.abs(value).toFixed(4) + (row.unit === "percent" ? "%" : " pp")
+    sign +
+    Math.abs(value).toFixed(2) +
+    (row.unit === "percent" ? "%" : " percentage points")
   );
 };
 
@@ -140,20 +142,27 @@ function Figure({ row, inspect, signed = false, currency = true }) {
   );
 }
 
+const TRAILING_UNIT =
+  /^(?:\s*%|\s+(?:USD\s+millions?|million\s+dollars?|percentage\s+points?|percent|pp)\b)/i;
+
 function ReferencedText({ text, report, inspect }) {
-  return text
-    .split(/(\{\{calc:c[0-9a-f]{16}\}\})/)
-    .map((part, i) =>
-      part.startsWith("{{calc:") ? (
+  const parts = text.split(/(\{\{calc:c[0-9a-f]{16}\}\})/);
+  return parts.map((part, i) => {
+    if (part.startsWith("{{calc:")) {
+      return (
         <Figure
           key={i}
           row={report.calculations[part.slice(7, -2)]}
           inspect={inspect}
         />
-      ) : (
-        part
-      ),
-    );
+      );
+    }
+    const clean =
+      i > 0 && parts[i - 1].startsWith("{{calc:")
+        ? part.replace(TRAILING_UNIT, "")
+        : part;
+    return clean;
+  });
 }
 
 function Claim({ claim, report, inspect }) {

@@ -2,6 +2,7 @@
 
 import hashlib
 import re
+from decimal import Decimal
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
@@ -73,6 +74,10 @@ Composite formulas expand their anchors to the required source lines in the same
     ),
 }
 TOKEN = re.compile(r"\{\{calc:(c[0-9a-f]{16})\}\}")
+TRAILING_UNIT = re.compile(
+    r"(\{\{calc:c[0-9a-f]{16}\}\})(?:\s*%|\s+(?:USD\s+millions?|million\s+dollars?|percentage\s+points?|percent|pp)\b)",
+    re.IGNORECASE,
+)
 BARE_NUMBER = re.compile(
     r"\d|[$€£%‰]|\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|"
     r"thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|"
@@ -199,6 +204,30 @@ class Ledger:
         return out
 
 
+def format_calculation(row: dict) -> str:
+    """Format a calculation row as a rounded value with its unit once."""
+    val = Decimal(row["value"])
+    unit = row["unit"]
+    if unit == "USD millions":
+        sign = "-" if val < 0 else ""
+        return f"{sign}${abs(val):.3f}M"
+    if unit == "percent":
+        return f"{val:.2f}%"
+    return f"{val:.2f} {unit}"
+
+
+def render_prose(text: str, calculations: dict) -> str:
+    """Replace {{calc:ID}} placeholders with rounded values and strip duplicate units."""
+    cleaned = TRAILING_UNIT.sub(r"\1", text)
+
+    def replace(match):
+        cid = match.group(1)
+        row = calculations.get(cid)
+        return format_calculation(row) if row else match.group(0)
+
+    return TOKEN.sub(replace, cleaned)
+
+
 def _check_prose(text, ledger):
     for cid in TOKEN.findall(text):
         if cid not in ledger.calcs:
@@ -222,6 +251,7 @@ def verify(payload, ledger):
     if draft.status == "insufficient_evidence" or not draft.answer:
         raise Insufficient("Insufficient evidence.")
     for claim in [*draft.answer, *draft.drivers]:
+        claim.text = TRAILING_UNIT.sub(r"\1", claim.text)
         _check_prose(claim.text, ledger)
         if re.search(r"[.!?]\s+\S", claim.text):
             raise Insufficient("Split claims into individually cited sentences")
@@ -232,7 +262,9 @@ def verify(payload, ledger):
             # Return the filing's text for the citation, never a model-rendered quotation.
             pos = source["text"].index(ref.quote)
             ref.quote = source["text"][pos : pos + len(ref.quote)]
+    clean_questions = []
     for q in draft.questions_for_management:
+        q = TRAILING_UNIT.sub(r"\1", q)
         _check_prose(q, ledger)
         if not re.fullmatch(
             r"(?:How|What|Which|When|Why|Could|Can|Would|Will|Do|Does|Are|Is)\b[^.!?]+\?",
@@ -240,6 +272,8 @@ def verify(payload, ledger):
             re.IGNORECASE,
         ):
             raise Insufficient("Expected a clearly labeled management question")
+        clean_questions.append(q)
+    draft.questions_for_management = clean_questions
     return draft.model_dump()
 
 

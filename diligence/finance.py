@@ -227,7 +227,7 @@ def calculate(facts, metric, fact_ids):
             "Operating margin increase",
             [a, b, c, d],
             f"100 × ({b} / {d} − {a} / {c})",
-            100 * (val(b) / val(d) - val(a) / val(c)),
+            (100 * (val(b) / val(d) - val(a) / val(c))).quantize(Decimal("0.0001")),
             "percentage points",
         )
     else:
@@ -239,7 +239,9 @@ def calculate(facts, metric, fact_ids):
                 "Free cash flow growth",
                 [a, b, c, d],
                 f"100 × (({b} − {d}) / ({a} − {c}) − 1)",
-                100 * ((val(b) - val(d)) / (val(a) - val(c)) - 1),
+                (100 * ((val(b) - val(d)) / (val(a) - val(c)) - 1)).quantize(
+                    Decimal("0.0001")
+                ),
                 "percent",
             )
         else:
@@ -248,7 +250,7 @@ def calculate(facts, metric, fact_ids):
                 "Revenue growth",
                 [a, b],
                 f"100 × ({b} / {a} − 1)",
-                100 * (val(b) / val(a) - 1),
+                (100 * (val(b) / val(a) - 1)).quantize(Decimal("0.0001")),
                 "percent",
             )
     return rows

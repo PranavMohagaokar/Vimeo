@@ -19,7 +19,7 @@ if __name__ == "__main__" and __package__ is None:
 
 from diligence import db
 from diligence.agent import run_agent
-from diligence.evidence import TOKEN, Insufficient, Ledger
+from diligence.evidence import TOKEN, Insufficient, Ledger, render_prose
 from diligence.provider import (
     PROMPT_VERSION,
     OpenAIProvider,
@@ -33,14 +33,7 @@ OUTPUT_PATH = ROOT / "docs" / "live-eval-results.json"
 
 
 def _render_text(text: str, calculations: dict) -> str:
-    def replace(match):
-        cid = match.group(1)
-        row = calculations.get(cid)
-        if not row:
-            return match.group(0)
-        return f"{row['value']} {row['unit']} [{cid}]"
-
-    return TOKEN.sub(replace, text)
+    return render_prose(text, calculations)
 
 
 def _referenced_calcs(report: dict) -> list[dict]:

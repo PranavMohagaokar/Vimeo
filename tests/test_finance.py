@@ -113,3 +113,14 @@ def test_free_cash_flow_accepts_ocf_or_ocf_plus_capex(snapshot):
 
     with pytest.raises(ValueError, match="Valid formulas:"):
         calculate(snapshot.facts, "free_cash_flow", ["capex.2024"])
+
+
+def test_percentage_calculations_are_rounded_not_27_digits(snapshot):
+    from diligence.finance import calculate, pair
+
+    margin = calculate(snapshot.facts, "margin_change", pair("oi"))[0]
+    rev_g = calculate(snapshot.facts, "revenue_growth", pair("revenue"))[0]
+    fcf_g = calculate(snapshot.facts, "free_cash_flow_growth", pair("ocf"))[0]
+    assert margin["value"] == "1.3531"
+    assert rev_g["value"] == "-0.0499"
+    assert fcf_g["value"] == "50.3278"
