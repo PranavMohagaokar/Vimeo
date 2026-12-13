@@ -106,6 +106,29 @@ class Ledger:
             self.calcs[cid] = row
         return rows
 
+    def _used_fact_ids(self) -> set[str]:
+        return {fid for r in self.calcs.values() for fid in r["inputs"]}
+
+    def attach_fact_excerpts(self) -> list[dict]:
+        """Attach the statement-row excerpt for every fact used in calculations."""
+        attached = []
+        seen_sources = set()
+        for fid in sorted(self._used_fact_ids()):
+            source_key = self.snapshot.facts[fid]["source"]
+            if source_key in seen_sources:
+                continue
+            seen_sources.add(source_key)
+            src = self.snapshot.excerpts.get(source_key)
+            if not src:
+                continue
+            eid = self.scoped_id("e", src["id"])
+            if eid not in self.excerpts:
+                self.excerpts[eid] = dict(src, id=eid)
+            attached.append(
+                {k: self.excerpts[eid][k] for k in ("id", "text", "section", "location")}
+            )
+        return attached
+
     def call(self, name, args):
         if len(self.transcript) >= 18:
             raise Insufficient("Tool-call limit reached")

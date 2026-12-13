@@ -203,3 +203,72 @@ def test_calculate_metric_schema_exposes_formula_enum_and_prompt_docs():
     assert expected <= enum
     for name in expected:
         assert f"- {name}:" in SYSTEM
+
+
+def test_agent_attaches_statement_row_excerpts_when_search_skipped():
+    import asyncio
+    import json
+    from diligence.agent import run_agent
+
+    snapshot = parse_filing(FILING.read_bytes())
+
+    class NoSearchProvider:
+        name = "no-search-test-double"
+
+        async def turn(self, messages, output_limit):
+            tools = [m for m in messages if m["role"] == "tool"]
+            if not tools:
+                return {
+                    "role": "assistant",
+                    "content": None,
+                    "tool_calls": [
+                        {
+                            "id": "calc-rev",
+                            "type": "function",
+                            "function": {
+                                "name": "calculate_metric",
+                                "arguments": json.dumps(
+                                    {"metric": "reported", "fact_ids": ["revenue.2024"]}
+                                ),
+                            },
+                        }
+                    ],
+                }, 20
+            cid = json.loads(tools[0]["content"])[0]["id"]
+            return {
+                "role": "assistant",
+                "content": json.dumps(
+                    {
+                        "status": "answered",
+                        "answer": [
+                            {"text": f"Revenue was {{{{calc:{cid}}}}}.", "evidence": []}
+                        ],
+                        "drivers": [],
+                        "questions_for_management": [],
+                    }
+                ),
+            }, 25
+
+    report = asyncio.run(
+        run_agent("What was FY2024 revenue?", Ledger(snapshot, "no-search"), NoSearchProvider())
+    )
+    assert report["brief"]["status"] == "answered"
+    assert report["brief"]["answer"][0]["evidence"][0]["quote"] == snapshot.excerpts["revenue"]["text"]
+
+    # Invented quotes still fail strict verification even when statement excerpts are attached.
+    class BadQuoteProvider(NoSearchProvider):
+        async def turn(self, messages, output_limit):
+            msg, tok = await super().turn(messages, output_limit)
+            if msg.get("content"):
+                payload = json.loads(msg["content"])
+                eid = Ledger(snapshot, "bad-quote").scoped_id("e", "revenue")
+                payload["answer"][0]["evidence"] = [
+                    {"excerpt_id": eid, "quote": "Revenue was 999 million"}
+                ]
+                msg["content"] = json.dumps(payload)
+            return msg, tok
+
+    with pytest.raises(Insufficient, match="Quote absent"):
+        asyncio.run(
+            run_agent("What was FY2024 revenue?", Ledger(snapshot, "bad-quote"), BadQuoteProvider())
+        )

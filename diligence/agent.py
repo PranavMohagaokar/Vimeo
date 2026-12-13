@@ -2,8 +2,33 @@ import asyncio
 import json
 import re
 
-from .evidence import Insufficient, Ledger, package_report
+from .evidence import TOKEN, Insufficient, Ledger, package_report
 from .provider import PROMPT_VERSION, SYSTEM, wire_upper_bound
+
+
+def _attach_missing_calc_evidence(draft: dict, ledger: Ledger) -> None:
+    """When a claim references {{calc:ID}} with no evidence yet, attach its statement-row excerpt."""
+    if any(t["tool"] == "search_filing" for t in ledger.transcript):
+        return
+    for section in ("answer", "drivers"):
+        for claim in draft.get(section) or []:
+            if not isinstance(claim, dict) or claim.get("evidence"):
+                continue
+            refs = []
+            seen = set()
+            for cid in TOKEN.findall(claim.get("text") or ""):
+                row = ledger.calcs.get(cid)
+                if not row:
+                    continue
+                for fid in row["inputs"]:
+                    source_key = ledger.snapshot.facts[fid]["source"]
+                    eid = ledger.scoped_id("e", source_key)
+                    if eid in ledger.excerpts and eid not in seen:
+                        seen.add(eid)
+                        src = ledger.excerpts[eid]
+                        refs.append({"excerpt_id": eid, "quote": src["text"]})
+            if refs:
+                claim["evidence"] = refs[:5]
 
 
 async def run_agent(question, ledger: Ledger, provider, record=lambda transcript: None):
@@ -27,10 +52,13 @@ async def run_agent(question, ledger: Ledger, provider, record=lambda transcript
             messages.append(msg)
             calls = msg.get("tool_calls") or []
             if not calls:
+                ledger.attach_fact_excerpts()
                 try:
                     draft = json.loads(msg.get("content") or "")
                 except ValueError as err:
                     raise Insufficient("Invalid final JSON") from err
+                if isinstance(draft, dict):
+                    _attach_missing_calc_evidence(draft, ledger)
                 return package_report(draft, ledger, provider.name, PROMPT_VERSION)
             for call in calls:
                 fn = call["function"]
