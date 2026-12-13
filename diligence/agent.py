@@ -53,6 +53,12 @@ async def run_agent(question, ledger: Ledger, provider, record=lambda transcript
             calls = msg.get("tool_calls") or []
             if not calls:
                 ledger.attach_fact_excerpts()
+                if getattr(provider, "two_step_json", False):
+                    final_limit = min(2200, max(512, 96000 - spent))
+                    msg, final_tokens = await provider.finalize(
+                        question, ledger, msg.get("content"), final_limit
+                    )
+                    spent += final_tokens
                 try:
                     draft = json.loads(msg.get("content") or "")
                 except ValueError as err:

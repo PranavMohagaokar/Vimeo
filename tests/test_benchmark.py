@@ -130,15 +130,9 @@ def test_groq_provider_separates_tools_and_json_schema(monkeypatch):
         monkeypatch.delenv(key, raising=False)
     monkeypatch.setenv("GROQ_API_KEY", "gsk-test")
 
+    snapshot = parse_filing(FILING.read_bytes())
+    ledger = Ledger(snapshot, "groq-two-step")
     sent = []
-    valid_draft = json.dumps(
-        {
-            "status": "answered",
-            "answer": [],
-            "drivers": [],
-            "questions_for_management": [],
-        }
-    )
 
     class FakeClient:
         def __init__(self, *args, **kwargs):
@@ -155,25 +149,105 @@ def test_groq_provider_separates_tools_and_json_schema(monkeypatch):
             req = httpx.Request("POST", url)
             if len(sent) == 1:
                 body = {
-                    "choices": [{"message": {"role": "assistant", "content": "Draft prose"}}],
-                    "usage": {"total_tokens": 50},
+                    "choices": [
+                        {
+                            "message": {
+                                "role": "assistant",
+                                "content": None,
+                                "tool_calls": [
+                                    {
+                                        "id": "c1",
+                                        "type": "function",
+                                        "function": {
+                                            "name": "calculate_metric",
+                                            "arguments": '{"metric":"reported","fact_ids":["revenue.2024"]}',
+                                        },
+                                    }
+                                ],
+                            }
+                        }
+                    ],
+                    "usage": {"total_tokens": 30},
+                }
+            elif len(sent) == 2:
+                body = {
+                    "choices": [{"message": {"role": "assistant", "content": "Revenue is ready."}}],
+                    "usage": {"total_tokens": 20},
                 }
             else:
+                # Finalize receives the attached statement-row excerpt and calc ID
+                ctx = sent[-1]["messages"][-1]["content"]
+                cid = next(iter(ledger.calcs))
+                eid = next(iter(ledger.excerpts))
+                quote = ledger.excerpts[eid]["text"]
+                assert cid in ctx and eid in ctx
+                valid_draft = {
+                    "status": "answered",
+                    "answer": [
+                        {
+                            "text": f"Revenue was {{{{calc:{cid}}}}}.",
+                            "evidence": [{"excerpt_id": eid, "quote": quote}],
+                        }
+                    ],
+                    "drivers": [],
+                    "questions_for_management": [],
+                }
+                import json as _json
+
                 body = {
-                    "choices": [{"message": {"role": "assistant", "content": valid_draft}}],
+                    "choices": [{"message": {"role": "assistant", "content": _json.dumps(valid_draft)}}],
                     "usage": {"total_tokens": 40},
                 }
             return httpx.Response(200, request=req, json=body)
 
     monkeypatch.setattr(httpx, "AsyncClient", FakeClient)
-    msg, tokens = asyncio.run(
-        OpenAIProvider().turn([{"role": "user", "content": "hi"}], 500)
+    report = asyncio.run(
+        run_agent("What was FY2024 revenue?", ledger, OpenAIProvider())
     )
-    assert len(sent) == 2
-    assert "tools" in sent[0] and "response_format" not in sent[0]
-    assert "response_format" in sent[1] and "tools" not in sent[1]
-    assert msg["content"] == valid_draft
-    assert tokens == 90
+    assert report["brief"]["status"] == "answered"
+    assert len(sent) == 3
+    assert "tools" in sent[0] and sent[0]["tool_choice"] == "auto"
+    assert "response_format" not in sent[0] and sent[0]["reasoning_effort"] == "low"
+    assert "tools" in sent[1] and "response_format" not in sent[1]
+    assert "response_format" in sent[2] and "tools" not in sent[2]
+    assert sent[2]["reasoning_effort"] == "low"
+
+
+def test_openai_provider_keeps_tools_and_json_schema_together(monkeypatch):
+    import httpx
+    from diligence.provider import OpenAIProvider
+
+    for key in ("OPENAI_API_KEY", "GROQ_API_KEY", "XAI_API_KEY", "LLM_PROVIDER"):
+        monkeypatch.delenv(key, raising=False)
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+
+    sent = []
+
+    class FakeClient:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            return False
+
+        async def post(self, url, headers, json):
+            sent.append(json)
+            req = httpx.Request("POST", url)
+            return httpx.Response(
+                200,
+                request=req,
+                json={"choices": [{"message": {"role": "assistant", "content": "{}"}}], "usage": {"total_tokens": 10}},
+            )
+
+    monkeypatch.setattr(httpx, "AsyncClient", FakeClient)
+    prov = OpenAIProvider()
+    assert prov.two_step_json is False
+    asyncio.run(prov.turn([{"role": "user", "content": "hi"}], 200))
+    assert "tools" in sent[0] and "response_format" in sent[0]
+    assert "reasoning_effort" not in sent[0]
 
 
 def test_live_eval_scoring():

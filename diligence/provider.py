@@ -37,6 +37,8 @@ For the common question fetch reported oi, revenue change, marketing change and 
 tool calls can share a turn. cite the statement rows as well as MD&A for business explanations.
 Return JSON as specified. Each answer/driver is one atomic sentence with relevant retrieved evidence.
 Every numerical value in prose, including reported facts, must use {{calc:ID}} from calculate_metric.
+Do not repeat the unit after {{calc:ID}} (do not write "{{calc:ID}} percentage points" or "{{calc:ID}} USD millions").
+Never call a tool named 'json'; when done calling tools, reply in text without tool calls.
 Do not write digits, years, spelled-out amounts or quotation marks in prose. Say 'prior year' or
 'current year'. Place exact quotes only in evidence fields. When quoting a table row use its text.
 Write questions for management as open questions without unverified premises. Separate observations
@@ -128,6 +130,7 @@ class OpenAIProvider:
     def __init__(self):
         cfg = provider_config()
         self.name = cfg["model"]
+        self.two_step_json = cfg["provider"] != "openai"
         self._cfg = cfg
 
     async def _post(self, client, cfg, data):
@@ -158,9 +161,21 @@ class OpenAIProvider:
                 )
             return response.json()
 
+    def _base_payload(self, cfg, messages, output_limit):
+        data = {
+            "model": cfg["model"],
+            "messages": messages,
+            "temperature": 0,
+            "max_completion_tokens": output_limit,
+        }
+        if cfg["provider"] == "groq" and "gpt-oss" in cfg["model"]:
+            data["reasoning_effort"] = "low"
+        return data
+
     async def turn(self, messages, output_limit):
         cfg = provider_config()
         self.name = cfg["model"]
+        self.two_step_json = cfg["provider"] != "openai"
         if not cfg["api_key"]:
             raise KeyError(cfg["env_var"])
         tools = [
@@ -174,53 +189,69 @@ class OpenAIProvider:
             }
             for name, (args, desc) in TOOLS.items()
         ]
-        data = {
-            "model": cfg["model"],
-            "messages": messages,
-            "tools": tools,
-            "temperature": 0,
-            "max_completion_tokens": output_limit,
-        }
-        # Groq rejects combining tools with response_format; defer json_schema to a tool-free finalization call.
-        if cfg["provider"] != "groq":
+        data = self._base_payload(cfg, messages, output_limit)
+        data["tools"] = tools
+        data["tool_choice"] = "auto"
+        # Non-OpenAI providers (e.g. Groq) cannot combine tools with response_format.
+        if cfg["provider"] == "openai":
             data["response_format"] = _response_format()
 
         async with httpx.AsyncClient(timeout=28.0) as client:
             body = await self._post(client, cfg, data)
-            tokens = body.get("usage", {}).get("total_tokens", 0)
-            msg = body["choices"][0]["message"]
-            if (
-                cfg["provider"] == "groq"
-                and not (msg.get("tool_calls") or [])
-                and not _is_valid_draft_json(msg.get("content"))
-            ):
-                format_messages = [
-                    *messages,
-                    {"role": "assistant", "content": msg.get("content") or ""},
-                    {
-                        "role": "user",
-                        "content": (
-                            "Convert your analysis above into the financial_brief JSON schema. "
-                            "Use only {{calc:ID}} tokens and retrieved excerpt_id/quote values from the tool results; "
-                            "write no raw numbers or years in prose."
-                        ),
-                    },
-                ]
-                body = await self._post(
-                    client,
-                    cfg,
-                    {
-                        "model": cfg["model"],
-                        "messages": format_messages,
-                        "temperature": 0,
-                        "max_completion_tokens": output_limit,
-                        "response_format": _response_format(),
-                    },
-                )
-                tokens += body.get("usage", {}).get("total_tokens", 0)
-                msg = body["choices"][0]["message"]
-
+        msg = body["choices"][0]["message"]
+        tokens = body.get("usage", {}).get("total_tokens", 0)
         return {k: msg[k] for k in ("role", "content", "tool_calls") if k in msg}, tokens
+
+    async def finalize(self, question, ledger, draft_notes, output_limit):
+        cfg = provider_config()
+        self.name = cfg["model"]
+        if not cfg["api_key"]:
+            raise KeyError(cfg["env_var"])
+        calcs = [
+            {
+                "id": cid,
+                "key": row["key"],
+                "label": row["label"],
+                "value": row["value"],
+                "unit": row["unit"],
+                "formula": row["formula"],
+            }
+            for cid, row in ledger.calcs.items()
+        ]
+        excerpts = [
+            {
+                "id": eid,
+                "section": ex["section"],
+                "location": ex["location"],
+                "text": ex["text"],
+            }
+            for eid, ex in ledger.excerpts.items()
+        ]
+        context = {
+            "question": question,
+            "verified_calculations": calcs,
+            "retrieved_excerpts": excerpts,
+            "draft_notes": draft_notes or "",
+        }
+        messages = [
+            {"role": "system", "content": SYSTEM},
+            {
+                "role": "user",
+                "content": (
+                    "Produce the final financial_brief JSON strictly from the verified calculations and excerpts below. "
+                    "Use {{calc:ID}} tokens for every number in prose, do not repeat unit words after {{calc:ID}}, "
+                    "and cite exact verbatim substrings from retrieved_excerpts.\n\n"
+                    + json.dumps(context, ensure_ascii=False)
+                ),
+            },
+        ]
+        data = self._base_payload(cfg, messages, output_limit)
+        data["response_format"] = _response_format()
+        async with httpx.AsyncClient(timeout=28.0) as client:
+            body = await self._post(client, cfg, data)
+        msg = body["choices"][0]["message"]
+        tokens = body.get("usage", {}).get("total_tokens", 0)
+        return {k: msg[k] for k in ("role", "content") if k in msg}, tokens
 
 
 def wire_upper_bound(messages):
