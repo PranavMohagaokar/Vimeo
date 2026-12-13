@@ -54,3 +54,8 @@ python -m scripts.live_eval
 ```
 
 For full PostgreSQL, browser, and live-smoke test instructions, see [docs/architecture.md](docs/architecture.md).
+
+## Live evaluation & known failures
+
+- **Recorded baseline run ([docs/live-eval-results.json](docs/live-eval-results.json)):** `groq` (`openai/gpt-oss-120b`), pre-fix run **2/8 passed overall** — **1/6** auto-scored model-involving checks (`operating_margin_change`), plus **1/1** `guardrail (no model call)` (`out_of_period` regex). Subsequent agent/provider fixes (tool retries, `free_cash_flow` inputs, formula enum prompting, auto-attached statement excerpts, separate tool/JSON calls for Groq, rounded unit display, 120s timeout) pass all unit tests and await a live re-run via `python -m scripts.live_eval`.
+- **Known failures (pre-fix Groq run & environment):** `revenue_2024` skipped `search_filing`; `cash_flow_2024` passed `capex` to `free_cash_flow`; `revenue_growth`, `cash_flow_growth`, and `revenue_bridge` hit Groq `tool_use_failed` during finalization; `business_interpretation` timed out at 80s (`reasoning_effort` was medium); OpenAI (`gpt-4.1-mini-2025-04-14`) returned HTTP 429 quota/billing errors on the local account.
