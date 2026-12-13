@@ -84,3 +84,97 @@ def test_scoped_ids_and_management_questions(case):
 def test_tool_validation(case, name, args):
     with pytest.raises(Insufficient):
         case[0].call(name, args)
+
+
+def test_agent_retries_tool_errors_up_to_cap():
+    import asyncio
+    import json
+    from diligence.agent import run_agent
+
+    snapshot = parse_filing(FILING.read_bytes())
+
+    class RecoveringProvider:
+        name = "recovering-test-double"
+
+        def __init__(self, fail_times):
+            self.fail_times = fail_times
+            self.step = 0
+
+        async def turn(self, messages, output_limit):
+            self.step += 1
+            if self.step <= self.fail_times:
+                return {
+                    "role": "assistant",
+                    "content": None,
+                    "tool_calls": [
+                        {
+                            "id": f"bad-{self.step}",
+                            "type": "function",
+                            "function": {
+                                "name": "calculate_metric",
+                                "arguments": json.dumps(
+                                    {"metric": "change", "fact_ids": ["oi.2023", "marketing.2024"]}
+                                ),
+                            },
+                        }
+                    ],
+                }, 20
+            if self.step == self.fail_times + 1:
+                tool_msgs = [m for m in messages if m["role"] == "tool"]
+                assert len(tool_msgs) == self.fail_times
+                assert all("error" in json.loads(m["content"]) for m in tool_msgs)
+                return {
+                    "role": "assistant",
+                    "content": None,
+                    "tool_calls": [
+                        {
+                            "id": "ok-calc",
+                            "type": "function",
+                            "function": {
+                                "name": "calculate_metric",
+                                "arguments": json.dumps(
+                                    {"metric": "reported", "fact_ids": ["oi.2024"]}
+                                ),
+                            },
+                        },
+                        {
+                            "id": "ok-search",
+                            "type": "function",
+                            "function": {
+                                "name": "search_filing",
+                                "arguments": json.dumps(
+                                    {"section": "Statement of operations", "query": "oi"}
+                                ),
+                            },
+                        },
+                    ],
+                }, 20
+            tools = [m for m in messages if m["role"] == "tool"]
+            calc_id = json.loads(tools[-2]["content"])[0]["id"]
+            src = json.loads(tools[-1]["content"])[0]
+            return {
+                "role": "assistant",
+                "content": json.dumps(
+                    {
+                        "status": "answered",
+                        "answer": [
+                            {
+                                "text": f"Operating income was {{{{calc:{calc_id}}}}}.",
+                                "evidence": [{"excerpt_id": src["id"], "quote": src["text"]}],
+                            }
+                        ],
+                        "drivers": [],
+                        "questions_for_management": [],
+                    }
+                ),
+            }, 30
+
+    report = asyncio.run(
+        run_agent("What was FY2024 operating income?", Ledger(snapshot, "retry-ok"), RecoveringProvider(3))
+    )
+    assert report["brief"]["status"] == "answered"
+
+    with pytest.raises(Insufficient):
+        asyncio.run(
+            run_agent("What was FY2024 operating income?", Ledger(snapshot, "retry-fail"), RecoveringProvider(4))
+        )

@@ -16,6 +16,7 @@ async def run_agent(question, ledger: Ledger, provider, record=lambda transcript
         {"role": "user", "content": question},
     ]
     spent = 0
+    tool_errors = 0
     async with asyncio.timeout(80):
         for _ in range(10):
             limit = min(2200, 96000 - spent - wire_upper_bound(messages))
@@ -33,19 +34,32 @@ async def run_agent(question, ledger: Ledger, provider, record=lambda transcript
                 return package_report(draft, ledger, provider.name, PROMPT_VERSION)
             for call in calls:
                 fn = call["function"]
+                before = len(ledger.transcript)
                 try:
                     result = ledger.call(fn["name"], json.loads(fn["arguments"]))
                 except ValueError as err:
-                    raise Insufficient("Invalid tool request") from err
+                    if str(err) == "Tool-call limit reached":
+                        raise
+                    tool_errors += 1
+                    if tool_errors > 3:
+                        raise Insufficient("Invalid tool request") from err
+                    detail = (
+                        ledger.transcript[-1].get("error")
+                        if len(ledger.transcript) > before
+                        else None
+                    ) or str(err)
+                    content = json.dumps({"error": detail}, ensure_ascii=False)
+                else:
+                    content = json.dumps(
+                        result, separators=(",", ":"), ensure_ascii=False
+                    )
                 finally:
                     record(ledger.transcript)
                 messages.append(
                     {
                         "role": "tool",
                         "tool_call_id": call["id"],
-                        "content": json.dumps(
-                            result, separators=(",", ":"), ensure_ascii=False
-                        ),
+                        "content": content,
                     }
                 )
     raise Insufficient("Run turn limit reached")
